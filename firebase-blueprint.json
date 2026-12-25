@@ -1,0 +1,416 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Additional authorized administrator UIDs allowed to edit site content.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["uid", "email", "note", "createdAt", "createdBy"]
+    },
+    "BrandSettings": {
+      "title": "BrandSettings",
+      "description": "Global brand identity, public business contact details, header/footer copy, and navigation labels.",
+      "type": "object",
+      "properties": {
+        "brandTop": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "brandAccent": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "headerCtaLabel": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "footerDesc": { "type": "string", "maxLength": 300 },
+        "footerCopyright": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "footerNote": { "type": "string", "maxLength": 160 },
+        "waNumber": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9]{8,20}$"
+        },
+        "waDisplay": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "contactMessage": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "navLabels": {
+          "type": "object",
+          "description": "Editable labels for the 7 fixed site routes."
+        },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "brandTop",
+        "brandAccent",
+        "tagline",
+        "headerCtaLabel",
+        "footerDesc",
+        "footerCopyright",
+        "footerNote",
+        "waNumber",
+        "waDisplay",
+        "email",
+        "contactMessage",
+        "navLabels",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "HeroSettings": {
+      "title": "HeroSettings",
+      "description": "Hero banner copy, image, call-to-action labels, card text, and pillar items.",
+      "type": "object",
+      "properties": {
+        "badge": { "type": "string", "maxLength": 80 },
+        "titleBefore": { "type": "string", "maxLength": 120 },
+        "titleHighlight": { "type": "string", "maxLength": 80 },
+        "titleAfter": { "type": "string", "maxLength": 120 },
+        "desc": { "type": "string", "maxLength": 500 },
+        "primaryCtaLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "secondaryCtaLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "image": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^/[^/].*$|^https?://.*$"
+        },
+        "imageAlt": { "type": "string", "maxLength": 200 },
+        "cardEyebrow": { "type": "string", "maxLength": 60 },
+        "cardTagline": { "type": "string", "maxLength": 100 },
+        "pillars": {
+          "type": "array",
+          "description": "Up to 8 short highlight items under the hero CTAs."
+        },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "badge",
+        "titleBefore",
+        "titleHighlight",
+        "titleAfter",
+        "desc",
+        "primaryCtaLabel",
+        "secondaryCtaLabel",
+        "image",
+        "imageAlt",
+        "cardEyebrow",
+        "cardTagline",
+        "pillars",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "AboutSettings": {
+      "title": "AboutSettings",
+      "description": "About section heading and body paragraphs.",
+      "type": "object",
+      "properties": {
+        "sectionIndex": { "type": "string", "maxLength": 10 },
+        "sectionLabel": { "type": "string", "maxLength": 40 },
+        "titleBefore": { "type": "string", "maxLength": 140 },
+        "titleHighlight": { "type": "string", "maxLength": 80 },
+        "titleAfter": { "type": "string", "maxLength": 140 },
+        "leadParagraph": { "type": "string", "maxLength": 800 },
+        "bodyParagraph": { "type": "string", "maxLength": 800 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "sectionIndex",
+        "sectionLabel",
+        "titleBefore",
+        "titleHighlight",
+        "titleAfter",
+        "leadParagraph",
+        "bodyParagraph",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "ContactSettings": {
+      "title": "ContactSettings",
+      "description": "Project inquiry form copy and contact CTA section heading.",
+      "type": "object",
+      "properties": {
+        "formBadge": { "type": "string", "maxLength": 50 },
+        "formTitle": { "type": "string", "maxLength": 100 },
+        "formSubtitle": { "type": "string", "maxLength": 240 },
+        "formResponseNote": { "type": "string", "maxLength": 160 },
+        "formWaButton": { "type": "string", "maxLength": 80 },
+        "formEmailButton": { "type": "string", "maxLength": 80 },
+        "sectionIndex": { "type": "string", "maxLength": 10 },
+        "sectionLabel": { "type": "string", "maxLength": 40 },
+        "titleBefore": { "type": "string", "maxLength": 140 },
+        "titleHighlight": { "type": "string", "maxLength": 80 },
+        "titleAfter": { "type": "string", "maxLength": 140 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "formBadge",
+        "formTitle",
+        "formSubtitle",
+        "formResponseNote",
+        "formWaButton",
+        "formEmailButton",
+        "sectionIndex",
+        "sectionLabel",
+        "titleBefore",
+        "titleHighlight",
+        "titleAfter",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "HeadersSettings": {
+      "title": "HeadersSettings",
+      "description": "Section headers and labels for Services, Pricing, Works, and Process sections.",
+      "type": "object",
+      "properties": {
+        "servicesIndex": { "type": "string", "maxLength": 10 },
+        "servicesLabel": { "type": "string", "maxLength": 40 },
+        "servicesTitleBefore": { "type": "string", "maxLength": 140 },
+        "servicesTitleHighlight": { "type": "string", "maxLength": 80 },
+        "servicesTitleAfter": { "type": "string", "maxLength": 140 },
+        "serviceCtaLabel": { "type": "string", "maxLength": 50 },
+        "pricingIndex": { "type": "string", "maxLength": 10 },
+        "pricingLabel": { "type": "string", "maxLength": 40 },
+        "pricingTitleBefore": { "type": "string", "maxLength": 140 },
+        "pricingTitleHighlight": { "type": "string", "maxLength": 80 },
+        "pricingTitleAfter": { "type": "string", "maxLength": 140 },
+        "pricingPricePrefix": { "type": "string", "maxLength": 30 },
+        "pricingCtaLabel": { "type": "string", "maxLength": 50 },
+        "pricingFootnote": { "type": "string", "maxLength": 300 },
+        "worksIndex": { "type": "string", "maxLength": 10 },
+        "worksLabel": { "type": "string", "maxLength": 40 },
+        "worksTitleBefore": { "type": "string", "maxLength": 140 },
+        "worksTitleHighlight": { "type": "string", "maxLength": 80 },
+        "worksTitleAfter": { "type": "string", "maxLength": 140 },
+        "workVisitLabel": { "type": "string", "maxLength": 40 },
+        "processIndex": { "type": "string", "maxLength": 10 },
+        "processLabel": { "type": "string", "maxLength": 40 },
+        "processTitleBefore": { "type": "string", "maxLength": 140 },
+        "processTitleHighlight": { "type": "string", "maxLength": 80 },
+        "processTitleAfter": { "type": "string", "maxLength": 140 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "servicesIndex",
+        "servicesLabel",
+        "servicesTitleBefore",
+        "servicesTitleHighlight",
+        "servicesTitleAfter",
+        "serviceCtaLabel",
+        "pricingIndex",
+        "pricingLabel",
+        "pricingTitleBefore",
+        "pricingTitleHighlight",
+        "pricingTitleAfter",
+        "pricingPricePrefix",
+        "pricingCtaLabel",
+        "pricingFootnote",
+        "worksIndex",
+        "worksLabel",
+        "worksTitleBefore",
+        "worksTitleHighlight",
+        "worksTitleAfter",
+        "workVisitLabel",
+        "processIndex",
+        "processLabel",
+        "processTitleBefore",
+        "processTitleHighlight",
+        "processTitleAfter",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Service card displayed in the Layanan section.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "desc": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "image": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^/[^/].*$|^https?://.*$"
+        },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["title", "desc", "image", "order", "updatedAt", "updatedBy"]
+    },
+    "PackageItem": {
+      "title": "PackageItem",
+      "description": "Website pricing package displayed in Paket Website.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "price": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "domain": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "admin": { "type": "boolean" },
+        "summary": { "type": "string", "maxLength": 300 },
+        "features": {
+          "type": "array",
+          "description": "Up to 20 feature strings per package."
+        },
+        "note": { "type": "string", "maxLength": 300 },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "name",
+        "price",
+        "domain",
+        "admin",
+        "summary",
+        "features",
+        "note",
+        "featured",
+        "order",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "WorkItem": {
+      "title": "WorkItem",
+      "description": "Portfolio project displayed in Karya.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500,
+          "pattern": "^https?://.*$"
+        },
+        "cat": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "logo": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^/[^/].*$|^https?://.*$"
+        },
+        "bg": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^$|^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["name", "url", "cat", "logo", "bg", "order", "updatedAt", "updatedBy"]
+    },
+    "ProcessStepItem": {
+      "title": "ProcessStepItem",
+      "description": "Workflow step displayed in Proses.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "desc": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["title", "desc", "order", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role registry. Readable and writable strictly by verified admins."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BrandSettings" },
+      "description": "Public CMS settings documents keyed strictly by brand, hero, about, contact, or headers."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Publicly readable services list, writable strictly by verified admins."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/PackageItem" },
+      "description": "Publicly readable website packages list, writable strictly by verified admins."
+    },
+    "/works/{workId}": {
+      "schema": { "$ref": "#/entities/WorkItem" },
+      "description": "Publicly readable portfolio items list, writable strictly by verified admins."
+    },
+    "/process_steps/{stepId}": {
+      "schema": { "$ref": "#/entities/ProcessStepItem" },
+      "description": "Publicly readable process workflow steps, writable strictly by verified admins."
+    }
+  }
+}

@@ -44,18 +44,41 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+function isAdminPath(urlStr: string): boolean {
+  try {
+    const pathname = new URL(urlStr).pathname;
+    return pathname === "/admin" || pathname.startsWith("/admin/");
+  } catch {
+    return false;
+  }
+}
+
+function applyAdminHeaders(request: Request, response: Response): Response {
+  if (!isAdminPath(request.url)) return response;
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+  headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      return applyAdminHeaders(request, normalized);
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
+      const errRes = new Response(renderErrorPage(), {
         status: 500,
         headers: { "content-type": "text/html; charset=utf-8" },
       });
+      return applyAdminHeaders(request, errRes);
     }
   },
 };

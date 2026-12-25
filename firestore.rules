@@ -1,0 +1,386 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Global Hardened Primitives ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'agosst7@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'agosst7@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 5 && val.size() <= 160 && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isSafeImageUrl(val) {
+      return val is string && val.size() <= 500 && (
+        val == '' ||
+        val.matches('^/[^/].*$') ||
+        val.matches('^https?://.*$')
+      );
+    }
+
+    function isSafeHttpUrl(val) {
+      return val is string && val.size() >= 8 && val.size() <= 500 && val.matches('^https?://.*$');
+    }
+
+    function isSafeHexOrEmpty(val) {
+      return val is string && val.size() <= 7 && (
+        val == '' ||
+        val.matches('^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$')
+      );
+    }
+
+    function isValidOrder(val) {
+      return val is number && val >= 0 && val <= 1000;
+    }
+
+    function isValidAuditFields(data) {
+      return data.updatedAt == request.time &&
+        data.updatedBy is string &&
+        data.updatedBy == request.auth.uid &&
+        isValidId(data.updatedBy);
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'note', 'createdAt', 'createdBy']) &&
+        data.keys().hasOnly(['uid', 'email', 'note', 'createdAt', 'createdBy']) &&
+        isValidId(data.uid) &&
+        isValidEmail(data.email) &&
+        isStr(data.note, 0, 200) &&
+        data.createdAt == request.time &&
+        isValidId(data.createdBy) &&
+        data.createdBy == request.auth.uid;
+    }
+
+    function isValidNavLabels(m) {
+      return m is map &&
+        m.keys().hasAll(['home', 'layanan', 'paketWebsite', 'karya', 'proses', 'tentang', 'kontak']) &&
+        m.keys().hasOnly(['home', 'layanan', 'paketWebsite', 'karya', 'proses', 'tentang', 'kontak']) &&
+        isStr(m.home, 1, 40) &&
+        isStr(m.layanan, 1, 40) &&
+        isStr(m.paketWebsite, 1, 40) &&
+        isStr(m.karya, 1, 40) &&
+        isStr(m.proses, 1, 40) &&
+        isStr(m.tentang, 1, 40) &&
+        isStr(m.kontak, 1, 40);
+    }
+
+    function isValidBrandSettings(data) {
+      return data.keys().hasAll([
+          'brandTop', 'brandAccent', 'tagline', 'headerCtaLabel',
+          'footerDesc', 'footerCopyright', 'footerNote',
+          'waNumber', 'waDisplay', 'email', 'contactMessage',
+          'navLabels', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'brandTop', 'brandAccent', 'tagline', 'headerCtaLabel',
+          'footerDesc', 'footerCopyright', 'footerNote',
+          'waNumber', 'waDisplay', 'email', 'contactMessage',
+          'navLabels', 'updatedAt', 'updatedBy'
+        ]) &&
+        isStr(data.brandTop, 1, 40) &&
+        isStr(data.brandAccent, 1, 40) &&
+        isStr(data.tagline, 1, 80) &&
+        isStr(data.headerCtaLabel, 1, 50) &&
+        isStr(data.footerDesc, 0, 300) &&
+        isStr(data.footerCopyright, 1, 100) &&
+        isStr(data.footerNote, 0, 160) &&
+        data.waNumber is string && data.waNumber.matches('^[0-9]{8,20}$') &&
+        isStr(data.waDisplay, 1, 30) &&
+        isValidEmail(data.email) &&
+        isStr(data.contactMessage, 1, 500) &&
+        isValidNavLabels(data.navLabels) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidHeroSettings(data) {
+      return data.keys().hasAll([
+          'badge', 'titleBefore', 'titleHighlight', 'titleAfter',
+          'desc', 'primaryCtaLabel', 'secondaryCtaLabel',
+          'image', 'imageAlt', 'cardEyebrow', 'cardTagline',
+          'pillars', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'badge', 'titleBefore', 'titleHighlight', 'titleAfter',
+          'desc', 'primaryCtaLabel', 'secondaryCtaLabel',
+          'image', 'imageAlt', 'cardEyebrow', 'cardTagline',
+          'pillars', 'updatedAt', 'updatedBy'
+        ]) &&
+        isStr(data.badge, 0, 80) &&
+        isStr(data.titleBefore, 0, 120) &&
+        isStr(data.titleHighlight, 0, 80) &&
+        isStr(data.titleAfter, 0, 120) &&
+        isStr(data.desc, 0, 500) &&
+        isStr(data.primaryCtaLabel, 1, 60) &&
+        isStr(data.secondaryCtaLabel, 1, 60) &&
+        isSafeImageUrl(data.image) &&
+        isStr(data.imageAlt, 0, 200) &&
+        isStr(data.cardEyebrow, 0, 60) &&
+        isStr(data.cardTagline, 0, 100) &&
+        data.pillars is list &&
+        data.pillars.size() <= 8 &&
+        (data.pillars.size() == 0 || isStr(data.pillars[0], 1, 80)) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidAboutSettings(data) {
+      return data.keys().hasAll([
+          'sectionIndex', 'sectionLabel', 'titleBefore', 'titleHighlight', 'titleAfter',
+          'leadParagraph', 'bodyParagraph', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'sectionIndex', 'sectionLabel', 'titleBefore', 'titleHighlight', 'titleAfter',
+          'leadParagraph', 'bodyParagraph', 'updatedAt', 'updatedBy'
+        ]) &&
+        isStr(data.sectionIndex, 0, 10) &&
+        isStr(data.sectionLabel, 0, 40) &&
+        isStr(data.titleBefore, 0, 140) &&
+        isStr(data.titleHighlight, 0, 80) &&
+        isStr(data.titleAfter, 0, 140) &&
+        isStr(data.leadParagraph, 0, 800) &&
+        isStr(data.bodyParagraph, 0, 800) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidContactSettings(data) {
+      return data.keys().hasAll([
+          'formBadge', 'formTitle', 'formSubtitle', 'formResponseNote',
+          'formWaButton', 'formEmailButton',
+          'sectionIndex', 'sectionLabel', 'titleBefore', 'titleHighlight', 'titleAfter',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'formBadge', 'formTitle', 'formSubtitle', 'formResponseNote',
+          'formWaButton', 'formEmailButton',
+          'sectionIndex', 'sectionLabel', 'titleBefore', 'titleHighlight', 'titleAfter',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        isStr(data.formBadge, 0, 50) &&
+        isStr(data.formTitle, 0, 100) &&
+        isStr(data.formSubtitle, 0, 240) &&
+        isStr(data.formResponseNote, 0, 160) &&
+        isStr(data.formWaButton, 0, 80) &&
+        isStr(data.formEmailButton, 0, 80) &&
+        isStr(data.sectionIndex, 0, 10) &&
+        isStr(data.sectionLabel, 0, 40) &&
+        isStr(data.titleBefore, 0, 140) &&
+        isStr(data.titleHighlight, 0, 80) &&
+        isStr(data.titleAfter, 0, 140) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidHeadersSettings(data) {
+      return data.keys().hasAll([
+          'servicesIndex', 'servicesLabel', 'servicesTitleBefore', 'servicesTitleHighlight', 'servicesTitleAfter', 'serviceCtaLabel',
+          'pricingIndex', 'pricingLabel', 'pricingTitleBefore', 'pricingTitleHighlight', 'pricingTitleAfter', 'pricingPricePrefix', 'pricingCtaLabel', 'pricingFootnote',
+          'worksIndex', 'worksLabel', 'worksTitleBefore', 'worksTitleHighlight', 'worksTitleAfter', 'workVisitLabel',
+          'processIndex', 'processLabel', 'processTitleBefore', 'processTitleHighlight', 'processTitleAfter',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'servicesIndex', 'servicesLabel', 'servicesTitleBefore', 'servicesTitleHighlight', 'servicesTitleAfter', 'serviceCtaLabel',
+          'pricingIndex', 'pricingLabel', 'pricingTitleBefore', 'pricingTitleHighlight', 'pricingTitleAfter', 'pricingPricePrefix', 'pricingCtaLabel', 'pricingFootnote',
+          'worksIndex', 'worksLabel', 'worksTitleBefore', 'worksTitleHighlight', 'worksTitleAfter', 'workVisitLabel',
+          'processIndex', 'processLabel', 'processTitleBefore', 'processTitleHighlight', 'processTitleAfter',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        isStr(data.servicesIndex, 0, 10) &&
+        isStr(data.servicesLabel, 0, 40) &&
+        isStr(data.servicesTitleBefore, 0, 140) &&
+        isStr(data.servicesTitleHighlight, 0, 80) &&
+        isStr(data.servicesTitleAfter, 0, 140) &&
+        isStr(data.serviceCtaLabel, 0, 50) &&
+        isStr(data.pricingIndex, 0, 10) &&
+        isStr(data.pricingLabel, 0, 40) &&
+        isStr(data.pricingTitleBefore, 0, 140) &&
+        isStr(data.pricingTitleHighlight, 0, 80) &&
+        isStr(data.pricingTitleAfter, 0, 140) &&
+        isStr(data.pricingPricePrefix, 0, 30) &&
+        isStr(data.pricingCtaLabel, 0, 50) &&
+        isStr(data.pricingFootnote, 0, 300) &&
+        isStr(data.worksIndex, 0, 10) &&
+        isStr(data.worksLabel, 0, 40) &&
+        isStr(data.worksTitleBefore, 0, 140) &&
+        isStr(data.worksTitleHighlight, 0, 80) &&
+        isStr(data.worksTitleAfter, 0, 140) &&
+        isStr(data.workVisitLabel, 0, 40) &&
+        isStr(data.processIndex, 0, 10) &&
+        isStr(data.processLabel, 0, 40) &&
+        isStr(data.processTitleBefore, 0, 140) &&
+        isStr(data.processTitleHighlight, 0, 80) &&
+        isStr(data.processTitleAfter, 0, 140) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidSiteSetting(settingId, data) {
+      return (settingId == 'brand' && isValidBrandSettings(data)) ||
+        (settingId == 'hero' && isValidHeroSettings(data)) ||
+        (settingId == 'about' && isValidAboutSettings(data)) ||
+        (settingId == 'contact' && isValidContactSettings(data)) ||
+        (settingId == 'headers' && isValidHeadersSettings(data));
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll(['title', 'desc', 'image', 'order', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['title', 'desc', 'image', 'order', 'updatedAt', 'updatedBy']) &&
+        isStr(data.title, 1, 120) &&
+        isStr(data.desc, 1, 600) &&
+        isSafeImageUrl(data.image) &&
+        isValidOrder(data.order) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidPackage(data) {
+      return data.keys().hasAll([
+          'name', 'price', 'domain', 'admin', 'summary', 'features', 'note', 'featured', 'order', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'price', 'domain', 'admin', 'summary', 'features', 'note', 'featured', 'order', 'updatedAt', 'updatedBy'
+        ]) &&
+        isStr(data.name, 1, 60) &&
+        isStr(data.price, 1, 60) &&
+        isStr(data.domain, 1, 60) &&
+        data.admin is bool &&
+        isStr(data.summary, 0, 300) &&
+        data.features is list &&
+        data.features.size() <= 20 &&
+        (data.features.size() == 0 || isStr(data.features[0], 1, 160)) &&
+        isStr(data.note, 0, 300) &&
+        data.featured is bool &&
+        isValidOrder(data.order) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidWork(data) {
+      return data.keys().hasAll(['name', 'url', 'cat', 'logo', 'bg', 'order', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['name', 'url', 'cat', 'logo', 'bg', 'order', 'updatedAt', 'updatedBy']) &&
+        isStr(data.name, 1, 120) &&
+        isSafeHttpUrl(data.url) &&
+        isStr(data.cat, 1, 100) &&
+        isSafeImageUrl(data.logo) &&
+        isSafeHexOrEmpty(data.bg) &&
+        isValidOrder(data.order) &&
+        isValidAuditFields(data);
+    }
+
+    function isValidProcessStep(data) {
+      return data.keys().hasAll(['title', 'desc', 'order', 'updatedAt', 'updatedBy']) &&
+        data.keys().hasOnly(['title', 'desc', 'order', 'updatedAt', 'updatedBy']) &&
+        isStr(data.title, 1, 120) &&
+        isStr(data.desc, 1, 600) &&
+        isValidOrder(data.order) &&
+        isValidAuditFields(data);
+    }
+
+    // ---- Admins Registry (strictly admin-only, PII isolated) ----
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(uid) && isValidAdminUser(incoming()) && incoming().uid == uid && isBootstrappedAdmin();
+      allow update: if false;
+      allow delete: if isValidId(uid) && isBootstrappedAdmin();
+    }
+
+    // ---- Public CMS Settings (strictly keyed by known section IDs) ----
+    match /site_settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId in ['brand', 'hero', 'about', 'contact', 'headers'];
+      allow list: if false;
+      allow create: if isSignedIn() && isValidId(settingId) && isValidSiteSetting(settingId, incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(settingId) && isValidSiteSetting(settingId, incoming()) && isAdmin() && (
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandTop', 'brandAccent', 'tagline', 'headerCtaLabel',
+          'footerDesc', 'footerCopyright', 'footerNote',
+          'waNumber', 'waDisplay', 'email', 'contactMessage', 'navLabels',
+          'badge', 'titleBefore', 'titleHighlight', 'titleAfter',
+          'desc', 'primaryCtaLabel', 'secondaryCtaLabel',
+          'image', 'imageAlt', 'cardEyebrow', 'cardTagline', 'pillars',
+          'sectionIndex', 'sectionLabel', 'leadParagraph', 'bodyParagraph',
+          'formBadge', 'formTitle', 'formSubtitle', 'formResponseNote',
+          'formWaButton', 'formEmailButton',
+          'servicesIndex', 'servicesLabel', 'servicesTitleBefore', 'servicesTitleHighlight', 'servicesTitleAfter', 'serviceCtaLabel',
+          'pricingIndex', 'pricingLabel', 'pricingTitleBefore', 'pricingTitleHighlight', 'pricingTitleAfter', 'pricingPricePrefix', 'pricingCtaLabel', 'pricingFootnote',
+          'worksIndex', 'worksLabel', 'worksTitleBefore', 'worksTitleHighlight', 'worksTitleAfter', 'workVisitLabel',
+          'processIndex', 'processLabel', 'processTitleBefore', 'processTitleHighlight', 'processTitleAfter',
+          'updatedAt', 'updatedBy'
+        ])
+      );
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // ---- Public CMS Collections ----
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create: if isSignedIn() && isValidId(serviceId) && isValidService(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(serviceId) && isValidService(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'desc', 'image', 'order', 'updatedAt', 'updatedBy']);
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    match /packages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if true;
+      allow create: if isSignedIn() && isValidId(packageId) && isValidPackage(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(packageId) && isValidPackage(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'price', 'domain', 'admin', 'summary', 'features', 'note', 'featured', 'order', 'updatedAt', 'updatedBy'
+        ]);
+      allow delete: if isValidId(packageId) && isAdmin();
+    }
+
+    match /works/{workId} {
+      allow get: if isValidId(workId);
+      allow list: if true;
+      allow create: if isSignedIn() && isValidId(workId) && isValidWork(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(workId) && isValidWork(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'url', 'cat', 'logo', 'bg', 'order', 'updatedAt', 'updatedBy']);
+      allow delete: if isValidId(workId) && isAdmin();
+    }
+
+    match /process_steps/{stepId} {
+      allow get: if isValidId(stepId);
+      allow list: if true;
+      allow create: if isSignedIn() && isValidId(stepId) && isValidProcessStep(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(stepId) && isValidProcessStep(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'desc', 'order', 'updatedAt', 'updatedBy']);
+      allow delete: if isValidId(stepId) && isAdmin();
+    }
+  }
+}
