@@ -1,5 +1,7 @@
-import { n as Image, r as Check, t as Sparkles } from "./sparkles-QWi4SM_y.js";
-import { A as isSafeImageUrl, B as ArrowUpRight, D as buildWaUrl, E as buildServiceWaUrl, G as require_react, K as __toESM, O as isSafeHexOrEmpty, T as buildPackageWaUrl, U as Link, V as createLucideIcon, W as require_jsx_runtime, k as isSafeHttpUrl, n as useSiteContent, t as CtaButton } from "./index-D3srkpxV.js";
+import { Dt as __toESM, F as isSafeHexOrEmpty, I as isSafeHttpUrl, J as Link, L as isSafeImageUrl, M as buildServiceWaUrl, N as buildWaUrl, Tt as require_react, et as require_jsx_runtime, j as buildPackageWaUrl, n as useSiteContent, q as createLucideIcon } from "./SiteContentProvider-D7hSuqho.js";
+import { n as Image, r as Check, t as Sparkles } from "./sparkles-BkjX9ui8.js";
+import { t as MessageCircle } from "./message-circle-BKnYjxDz.js";
+import { a as ArrowUpRight, n as CtaButton } from "./index-C71mObcn.js";
 /**
 * @license lucide-react v0.575.0 - ISC
 *
@@ -16,16 +18,6 @@ var Mail = createLucideIcon("mail", [["path", {
 	height: "16",
 	rx: "2",
 	key: "izxlao"
-}]]);
-/**
-* @license lucide-react v0.575.0 - ISC
-*
-* This source code is licensed under the ISC license.
-* See the LICENSE file in the root directory of this source tree.
-*/
-var MessageCircle = createLucideIcon("message-circle", [["path", {
-	d: "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
-	key: "1sd12s"
 }]]);
 /**
 * @license lucide-react v0.575.0 - ISC

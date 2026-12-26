@@ -1,10 +1,10 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { a as getApp, o as getApps, s as initializeApp } from "../_libs/@firebase/app+[...].mjs";
-import { a as limit, c as setDoc, d as doc, f as getFirestore, i as getDocs, l as writeBatch, n as getDoc, o as orderBy, p as serverTimestamp, r as getDocFromServer, s as query, t as deleteDoc, u as collection } from "../_libs/@firebase/firestore+[...].mjs";
+import { a as limit, c as setDoc, d as collection, f as doc, i as getDocs, l as where, m as serverTimestamp, n as getDoc, o as orderBy, p as getFirestore, r as getDocFromServer, s as query, t as deleteDoc, u as writeBatch } from "../_libs/@firebase/firestore+[...].mjs";
 import "../_libs/firebase.mjs";
 import { n as getAuth, t as GoogleAuthProvider } from "../_libs/firebase__auth.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/SiteContentProvider-CeRbMqt4.js
+//#region node_modules/.nitro/vite/services/ssr/assets/SiteContentProvider-B9TI4pPz.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var WA_NUMBER = "6285643672009";
@@ -29,6 +29,10 @@ var NAV = [
 	{
 		to: "/karya",
 		label: "Karya"
+	},
+	{
+		to: "/demo",
+		label: "Demo"
 	},
 	{
 		to: "/proses",
@@ -238,6 +242,41 @@ var PROCESS = [
 		desc: "Menyerahkan file final atau meluncurkan website, siap digunakan."
 	}
 ];
+var DEMOS = [
+	{
+		id: "ruang-rasa-cafe",
+		title: "Ruang Rasa Cafe",
+		category: "Food & Beverage",
+		desc: "Demo website kafe modern dengan tampilan menu, suasana tempat, dan tombol pemesanan.",
+		url: "https://ruangrasacafe.vercel.app",
+		featured: true,
+		published: true
+	},
+	{
+		id: "demo-web-kaos",
+		title: "Demo Web Kaos",
+		category: "Apparel & Fashion",
+		desc: "Demo website brand kaos & konveksi custom dengan katalog produk yang rapi dan responsif.",
+		url: "https://demo-webkaos.vercel.app",
+		published: true
+	},
+	{
+		id: "demo-web-kue",
+		title: "Demo Web Kue",
+		category: "Bakery & Cake",
+		desc: "Demo website toko kue dengan galeri produk menggugah selera dan alur pesan cepat via WhatsApp.",
+		url: "https://demo-webkue.vercel.app",
+		published: true
+	},
+	{
+		id: "sora-dental",
+		title: "Sora Dental",
+		category: "Klinik & Kesehatan",
+		desc: "Demo website klinik gigi profesional lengkap dengan daftar layanan perawatan dan reservasi.",
+		url: "https://sora-dental.vercel.app",
+		published: true
+	}
+];
 var CMS_SETTING_IDS = [
 	"brand",
 	"hero",
@@ -297,6 +336,9 @@ var CMS_LIMITS = {
 	workCat: 100,
 	hexColor: 7,
 	processTitle: 120,
+	demoTitle: 120,
+	demoCategory: 80,
+	demoDesc: 400,
 	orderMax: 1e3
 };
 var ID_PATTERN = /^[a-zA-Z0-9_-]+$/;
@@ -323,6 +365,7 @@ var NAV_KEY_BY_ROUTE = {
 	"/layanan": "layanan",
 	"/paket-website": "paketWebsite",
 	"/karya": "karya",
+	"/demo": "demo",
 	"/proses": "proses",
 	"/tentang": "tentang",
 	"/kontak": "kontak"
@@ -345,6 +388,7 @@ var DEFAULT_SITE_CONTENT = {
 			layanan: "Layanan",
 			paketWebsite: "Paket Website",
 			karya: "Karya",
+			demo: "Demo",
 			proses: "Proses",
 			tentang: "Tentang",
 			kontak: "Kontak"
@@ -451,6 +495,17 @@ var DEFAULT_SITE_CONTENT = {
 		title: step.title,
 		desc: step.desc,
 		order: i
+	})),
+	demos: DEMOS.map((d, i) => ({
+		id: d.id,
+		title: d.title,
+		category: d.category,
+		desc: d.desc,
+		url: d.url,
+		thumbnail: d.thumbnail ?? "",
+		featured: Boolean(d.featured),
+		published: d.published,
+		order: i
 	}))
 };
 function buildWaUrl(waNumber, message) {
@@ -461,6 +516,45 @@ function buildServiceWaUrl(waNumber, serviceTitle) {
 }
 function buildPackageWaUrl(waNumber, pkg) {
 	return buildWaUrl(waNumber, `Halo Vektora Digital, saya tertarik dengan Paket Website ${pkg.name} (mulai ${pkg.price}). Bisa saya mendapatkan informasi lebih lanjut?`);
+}
+function buildDemoWaUrl(waNumber, demoTitle) {
+	return buildWaUrl(waNumber, `Halo Vektora Digital, saya tertarik membuat website serupa dengan demo "${demoTitle}". Bisa saya mendapatkan informasi lebih lanjut?`);
+}
+var MICROLINK_SCREENSHOT_BASE = "https://api.microlink.io/";
+function buildAutoScreenshotUrl(targetUrl) {
+	const clean = targetUrl.trim();
+	if (!isSafeHttpUrl(clean)) return "";
+	return `${MICROLINK_SCREENSHOT_BASE}?${new URLSearchParams({
+		url: clean,
+		screenshot: "true",
+		meta: "false",
+		embed: "screenshot.url",
+		"viewport.width": "1280",
+		"viewport.height": "800",
+		"viewport.deviceScaleFactor": "1"
+	}).toString()}`;
+}
+async function fetchAutoScreenshotUrl(targetUrl) {
+	const clean = targetUrl.trim();
+	if (!isSafeHttpUrl(clean)) throw new Error("Isi URL demo yang valid (diawali https:// atau http://) terlebih dahulu.");
+	const params = new URLSearchParams({
+		url: clean,
+		screenshot: "true",
+		meta: "false",
+		"viewport.width": "1280",
+		"viewport.height": "800",
+		"viewport.deviceScaleFactor": "1"
+	});
+	const res = await fetch(`${MICROLINK_SCREENSHOT_BASE}?${params.toString()}`, {
+		method: "GET",
+		referrerPolicy: "no-referrer"
+	});
+	if (res.status === 429) throw new Error("Batas pengambilan screenshot otomatis sementara penuh. Coba lagi sebentar.");
+	if (!res.ok) throw new Error("Gagal mengambil screenshot dari layanan otomatis.");
+	const payload = await res.json();
+	const shotUrl = payload.data?.screenshot?.url;
+	if (payload.status !== "success" || typeof shotUrl !== "string" || !isSafeHttpUrl(shotUrl) || !isSafeImageUrl(shotUrl)) throw new Error("Screenshot tidak tersedia untuk URL tersebut.");
+	return shotUrl;
 }
 function validateBrand(data) {
 	if (!data.brandTop.trim() || data.brandTop.length > CMS_LIMITS.brandTop) return "Nama brand utama wajib diisi (maks 40 karakter).";
@@ -517,6 +611,16 @@ function validateProcessStep(item) {
 	if (!ID_PATTERN.test(item.id) || item.id.length > CMS_LIMITS.id) return "ID langkah proses tidak valid.";
 	if (!item.title.trim() || item.title.length > CMS_LIMITS.processTitle) return "Judul tahap wajib diisi (maks 120 karakter).";
 	if (!item.desc.trim() || item.desc.length > CMS_LIMITS.descLong) return "Deskripsi tahap wajib diisi (maks 600 karakter).";
+	if (!Number.isFinite(item.order) || item.order < 0 || item.order > CMS_LIMITS.orderMax) return "Urutan harus antara 0 sampai 1000.";
+	return null;
+}
+function validateDemo(item) {
+	if (!ID_PATTERN.test(item.id) || item.id.length > CMS_LIMITS.id) return "Slug/ID demo hanya boleh berisi huruf, angka, tanda hubung (-), atau garis bawah (_).";
+	if (!item.title.trim() || item.title.length > CMS_LIMITS.demoTitle) return "Judul demo wajib diisi (maks 120 karakter).";
+	if (!item.category.trim() || item.category.length > CMS_LIMITS.demoCategory) return "Kategori demo wajib diisi (maks 80 karakter).";
+	if (item.desc.length > CMS_LIMITS.demoDesc) return "Deskripsi demo maksimal 400 karakter.";
+	if (!isSafeHttpUrl(item.url.trim())) return "URL demo harus diawali https:// atau http://.";
+	if (!isSafeImageUrl(item.thumbnail.trim())) return "URL thumbnail harus kosong, path lokal (/images/...), atau https:// / http://.";
 	if (!Number.isFinite(item.order) || item.order < 0 || item.order > CMS_LIMITS.orderMax) return "Urutan harus antara 0 sampai 1000.";
 	return null;
 }
@@ -625,6 +729,7 @@ function parseBrand(raw) {
 			layanan: asString(rawNav["layanan"], def.navLabels.layanan),
 			paketWebsite: asString(rawNav["paketWebsite"], def.navLabels.paketWebsite),
 			karya: asString(rawNav["karya"], def.navLabels.karya),
+			demo: asString(rawNav["demo"], def.navLabels.demo),
 			proses: asString(rawNav["proses"], def.navLabels.proses),
 			tentang: asString(rawNav["tentang"], def.navLabels.tentang),
 			kontak: asString(rawNav["kontak"], def.navLabels.kontak)
@@ -811,6 +916,16 @@ async function fetchSiteContent() {
 	} catch (error) {
 		handleFirestoreError(error, OperationType.LIST, "process_steps");
 	}
+	let demos = DEFAULT_SITE_CONTENT.demos;
+	try {
+		const demosSnap = await getDocs(query(collection(db, "demos"), where("published", "==", true), limit(50)));
+		if (!demosSnap.empty) {
+			hasSeededDocs = true;
+			demos = demosSnap.docs.map((d, idx) => parseDemoDoc(d.id, d.data(), idx)).sort((a, b) => a.order - b.order);
+		}
+	} catch (error) {
+		handleFirestoreError(error, OperationType.LIST, "demos");
+	}
 	return {
 		content: {
 			brand,
@@ -821,10 +936,33 @@ async function fetchSiteContent() {
 			services,
 			packages,
 			works,
-			processSteps
+			processSteps,
+			demos
 		},
 		hasSeededDocs
 	};
+}
+function parseDemoDoc(id, raw, fallbackOrder) {
+	return {
+		id,
+		title: asString(raw["title"], ""),
+		category: asString(raw["category"], ""),
+		desc: asString(raw["desc"], ""),
+		url: asString(raw["url"], ""),
+		thumbnail: asString(raw["thumbnail"], ""),
+		featured: asBool(raw["featured"], false),
+		published: asBool(raw["published"], true),
+		order: asNumber(raw["order"], fallbackOrder)
+	};
+}
+async function fetchAllDemosForAdmin() {
+	try {
+		const snap = await getDocs(query(collection(getDb(), "demos"), limit(50)));
+		if (snap.empty) return DEFAULT_SITE_CONTENT.demos;
+		return snap.docs.map((d, idx) => parseDemoDoc(d.id, d.data(), idx)).sort((a, b) => a.order - b.order);
+	} catch (error) {
+		handleFirestoreError(error, OperationType.LIST, "demos");
+	}
 }
 async function saveSiteSetting(settingId, data, uid) {
 	const path = `site_settings/${settingId}`;
@@ -936,6 +1074,33 @@ async function deleteProcessStepItem(id) {
 		handleFirestoreError(error, OperationType.DELETE, path);
 	}
 }
+async function saveDemoItem(item, uid) {
+	const path = `demos/${item.id}`;
+	try {
+		await setDoc(doc(getDb(), "demos", item.id), {
+			title: item.title.trim(),
+			category: item.category.trim(),
+			desc: item.desc.trim(),
+			url: item.url.trim(),
+			thumbnail: item.thumbnail.trim(),
+			featured: item.featured,
+			published: item.published,
+			order: item.order,
+			updatedAt: serverTimestamp(),
+			updatedBy: uid
+		});
+	} catch (error) {
+		handleFirestoreError(error, OperationType.WRITE, path);
+	}
+}
+async function deleteDemoItem(id) {
+	const path = `demos/${id}`;
+	try {
+		await deleteDoc(doc(getDb(), "demos", id));
+	} catch (error) {
+		handleFirestoreError(error, OperationType.DELETE, path);
+	}
+}
 async function seedAllDefaultsToFirestore(uid) {
 	const db = getDb();
 	try {
@@ -996,6 +1161,17 @@ async function seedAllDefaultsToFirestore(uid) {
 			title: step.title,
 			desc: step.desc,
 			order: step.order,
+			...meta
+		});
+		for (const demo of DEFAULT_SITE_CONTENT.demos) batch.set(doc(db, "demos", demo.id), {
+			title: demo.title,
+			category: demo.category,
+			desc: demo.desc,
+			url: demo.url,
+			thumbnail: demo.thumbnail,
+			featured: demo.featured,
+			published: demo.published,
+			order: demo.order,
 			...meta
 		});
 		await batch.commit();
@@ -1097,4 +1273,4 @@ function useSiteContent() {
 	return (0, import_react.useContext)(SiteContentContext);
 }
 //#endregion
-export { useSiteContent as A, savePackageItem as C, saveWorkItem as D, saveSiteSetting as E, validateService as F, validateWork as I, validateHero as M, validatePackage as N, seedAllDefaultsToFirestore as O, validateProcessStep as P, removeAdminRecord as S, saveServiceItem as T, getFirebaseAuth as _, NAV_KEY_BY_ROUTE as a, isSafeImageUrl as b, buildPackageWaUrl as c, checkAdminAccess as d, createGoogleProvider as f, deleteWorkItem as g, deleteServiceItem as h, NAV as i, validateBrand as j, slugifyId as k, buildServiceWaUrl as l, deleteProcessStepItem as m, EMAIL_PATTERN as n, SiteContentProvider as o, deletePackageItem as p, ID_PATTERN as r, addAdminRecord as s, CMS_LIMITS as t, buildWaUrl as u, isSafeHexOrEmpty as v, saveProcessStepItem as w, listAdmins as x, isSafeHttpUrl as y };
+export { saveProcessStepItem as A, validatePackage as B, isSafeHexOrEmpty as C, removeAdminRecord as D, listAdmins as E, slugifyId as F, validateService as H, useSiteContent as I, validateBrand as L, saveSiteSetting as M, saveWorkItem as N, saveDemoItem as O, seedAllDefaultsToFirestore as P, validateDemo as R, getFirebaseAuth as S, isSafeImageUrl as T, validateWork as U, validateProcessStep as V, deleteProcessStepItem as _, NAV_KEY_BY_ROUTE as a, fetchAllDemosForAdmin as b, buildAutoScreenshotUrl as c, buildServiceWaUrl as d, buildWaUrl as f, deletePackageItem as g, deleteDemoItem as h, NAV as i, saveServiceItem as j, savePackageItem as k, buildDemoWaUrl as l, createGoogleProvider as m, EMAIL_PATTERN as n, SiteContentProvider as o, checkAdminAccess as p, ID_PATTERN as r, addAdminRecord as s, CMS_LIMITS as t, buildPackageWaUrl as u, deleteServiceItem as v, isSafeHttpUrl as w, fetchAutoScreenshotUrl as x, deleteWorkItem as y, validateHero as z };

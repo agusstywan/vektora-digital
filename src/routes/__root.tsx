@@ -129,11 +129,13 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isDemoViewerRoute = pathname.startsWith("/demo/") && pathname.length > "/demo/".length;
+  const hideChrome = isAdminRoute || isDemoViewerRoute;
 
   return (
     <QueryClientProvider client={queryClient}>
       <SiteContentProvider>
-        {isAdminRoute ? (
+        {hideChrome ? (
           <Outlet />
         ) : (
           <>

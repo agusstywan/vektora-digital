@@ -1,6 +1,6 @@
-import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
-import { a as Process, i as Pricing, n as Contact, o as Services, r as Hero, s as Works, t as About } from "./Sections-DSwI74X1.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-BlXehDcL.js
+import { et as require_jsx_runtime } from "./SiteContentProvider-D7hSuqho.js";
+import { a as Process, i as Pricing, n as Contact, o as Services, r as Hero, s as Works, t as About } from "./Sections-CcxCJQHL.js";
+//#region src/routes/index.tsx?tsr-split=component
 var import_jsx_runtime = require_jsx_runtime();
 function Index() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [

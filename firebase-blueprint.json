@@ -385,6 +385,49 @@
         }
       },
       "required": ["title", "desc", "order", "updatedAt", "updatedBy"]
+    },
+    "DemoItem": {
+      "title": "DemoItem",
+      "description": "External static website demo metadata displayed on /demo and /demo/$slug.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "desc": { "type": "string", "maxLength": 400 },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500,
+          "pattern": "^https?://.*$"
+        },
+        "thumbnail": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^$|^/[^/].*$|^https?://.*$"
+        },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "desc",
+        "url",
+        "thumbnail",
+        "featured",
+        "published",
+        "order",
+        "updatedAt",
+        "updatedBy"
+      ]
     }
   },
   "firestore": {
@@ -411,6 +454,10 @@
     "/process_steps/{stepId}": {
       "schema": { "$ref": "#/entities/ProcessStepItem" },
       "description": "Publicly readable process workflow steps, writable strictly by verified admins."
+    },
+    "/demos/{demoId}": {
+      "schema": { "$ref": "#/entities/DemoItem" },
+      "description": "External static website demo metadata. Published entries are publicly readable; drafts and writes are restricted to verified admins."
     }
   }
 }

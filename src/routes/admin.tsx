@@ -12,6 +12,7 @@ import {
   LogOut,
   Menu,
   MessageSquare,
+  MonitorPlay,
   Package,
   Shield,
   ShieldAlert,
@@ -31,6 +32,7 @@ import {
   SectionHeaderEditorCard,
 } from "@/components/admin/AdminSettingsEditors";
 import {
+  DemosEditor,
   PackagesEditor,
   ProcessEditor,
   ServicesEditor,
@@ -57,6 +59,7 @@ type TabId =
   | "services"
   | "packages"
   | "works"
+  | "demos"
   | "process"
   | "about-contact"
   | "admins";
@@ -68,6 +71,7 @@ const BASE_TABS: { id: TabId; label: string; icon: React.ComponentType<{ classNa
   { id: "services", label: "Layanan", icon: Briefcase },
   { id: "packages", label: "Paket Website", icon: Package },
   { id: "works", label: "Karya", icon: ExternalLink },
+  { id: "demos", label: "Demo Website", icon: MonitorPlay },
   { id: "process", label: "Proses", icon: GitBranch },
   { id: "about-contact", label: "Tentang & Kontak", icon: MessageSquare },
 ];
@@ -349,11 +353,12 @@ function AdminPage() {
 
           {activeTab === "overview" && (
             <div className="space-y-6">
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
                 {[
                   { label: "Total Layanan", value: content.services.length, tab: "services" as TabId },
                   { label: "Paket Website", value: content.packages.length, tab: "packages" as TabId },
                   { label: "Portofolio Karya", value: content.works.length, tab: "works" as TabId },
+                  { label: "Demo Website", value: content.demos.length, tab: "demos" as TabId },
                   { label: "Tahap Proses", value: content.processSteps.length, tab: "process" as TabId },
                 ].map((stat) => (
                   <button
@@ -478,6 +483,8 @@ function AdminPage() {
               <WorksEditor items={content.works} uid={user.uid} onSaved={refresh} />
             </div>
           )}
+
+          {activeTab === "demos" && <DemosEditor uid={user.uid} onSaved={refresh} />}
 
           {activeTab === "process" && (
             <div className="space-y-6">

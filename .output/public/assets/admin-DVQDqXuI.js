@@ -1,13 +1,441 @@
-import { o as __toESM } from "../_runtime.mjs";
-import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import "../_libs/firebase.mjs";
-import { a as signOut, i as signInWithPopup, r as onAuthStateChanged } from "../_libs/firebase__auth.mjs";
-import { A as useSiteContent, C as savePackageItem, D as saveWorkItem, E as saveSiteSetting, F as validateService, I as validateWork, M as validateHero, N as validatePackage, O as seedAllDefaultsToFirestore, P as validateProcessStep, S as removeAdminRecord, T as saveServiceItem, _ as getFirebaseAuth, b as isSafeImageUrl, d as checkAdminAccess, f as createGoogleProvider, g as deleteWorkItem, h as deleteServiceItem, j as validateBrand, k as slugifyId, m as deleteProcessStepItem, n as EMAIL_PATTERN, p as deletePackageItem, r as ID_PATTERN, s as addAdminRecord, t as CMS_LIMITS, w as saveProcessStepItem, x as listAdmins } from "./SiteContentProvider-CeRbMqt4.mjs";
-import { x as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as toast } from "../_libs/sonner.mjs";
-import { A as ArrowUp, C as GitBranch, D as ChevronDown, E as ChevronUp, M as ArrowDown, O as Check, S as Globe, T as Database, a as Trash2, b as LayoutDashboard, c as Shield, d as Plus, f as Package, g as Menu, i as UserPlus, k as Briefcase, l as ShieldAlert, m as MessageSquare, n as X, o as Star, r as Users, s as Sparkles, u as Save, v as LogOut, w as ExternalLink, x as Image, y as LoaderCircle } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/admin-Bo0FHEUk.js
-var import_react = /* @__PURE__ */ __toESM(require_react());
+import { B as validateDemo, C as signInWithPopup, D as ID_PATTERN, Dt as __toESM, E as EMAIL_PATTERN, G as validateWork, H as validatePackage, I as isSafeHttpUrl, J as Link, L as isSafeImageUrl, P as fetchAutoScreenshotUrl, R as slugifyId, S as onAuthStateChanged, T as CMS_LIMITS, Tt as require_react, U as validateProcessStep, V as validateHero, W as validateService, _ as saveSiteSetting, a as deleteDemoItem, b as createGoogleProvider, c as deleteServiceItem, d as listAdmins, et as require_jsx_runtime, f as removeAdminRecord, g as saveServiceItem, h as saveProcessStepItem, i as checkAdminAccess, l as deleteWorkItem, m as savePackageItem, n as useSiteContent, o as deletePackageItem, p as saveDemoItem, q as createLucideIcon, r as addAdminRecord, s as deleteProcessStepItem, u as fetchAllDemosForAdmin, v as saveWorkItem, w as signOut, x as getFirebaseAuth, y as seedAllDefaultsToFirestore, z as validateBrand } from "./SiteContentProvider-D7hSuqho.js";
+import { n as Image, r as Check, t as Sparkles } from "./sparkles-BkjX9ui8.js";
+import { t as ExternalLink } from "./external-link-7yMPQ4WK.js";
+import { n as Globe, r as Eye, t as Star } from "./star-aZpjZ9Rr.js";
+import { i as Menu, o as toast, r as X } from "./index-C71mObcn.js";
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowDown = createLucideIcon("arrow-down", [["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}], ["path", {
+	d: "m19 12-7 7-7-7",
+	key: "1idqje"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ArrowUp = createLucideIcon("arrow-up", [["path", {
+	d: "m5 12 7-7 7 7",
+	key: "hav0vg"
+}], ["path", {
+	d: "M12 19V5",
+	key: "x0mq9r"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Briefcase = createLucideIcon("briefcase", [["path", {
+	d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",
+	key: "jecpp"
+}], ["rect", {
+	width: "20",
+	height: "14",
+	x: "2",
+	y: "6",
+	rx: "2",
+	key: "i6l2r4"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Camera = createLucideIcon("camera", [["path", {
+	d: "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z",
+	key: "18u6gg"
+}], ["circle", {
+	cx: "12",
+	cy: "13",
+	r: "3",
+	key: "1vg3eu"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronDown = createLucideIcon("chevron-down", [["path", {
+	d: "m6 9 6 6 6-6",
+	key: "qrunsl"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronUp = createLucideIcon("chevron-up", [["path", {
+	d: "m18 15-6-6-6 6",
+	key: "153udz"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Database = createLucideIcon("database", [
+	["ellipse", {
+		cx: "12",
+		cy: "5",
+		rx: "9",
+		ry: "3",
+		key: "msslwz"
+	}],
+	["path", {
+		d: "M3 5V19A9 3 0 0 0 21 19V5",
+		key: "1wlel7"
+	}],
+	["path", {
+		d: "M3 12A9 3 0 0 0 21 12",
+		key: "mv7ke4"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var EyeOff = createLucideIcon("eye-off", [
+	["path", {
+		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+		key: "ct8e1f"
+	}],
+	["path", {
+		d: "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+		key: "151rxh"
+	}],
+	["path", {
+		d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+		key: "13bj9a"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var GitBranch = createLucideIcon("git-branch", [
+	["path", {
+		d: "M15 6a9 9 0 0 0-9 9V3",
+		key: "1cii5b"
+	}],
+	["circle", {
+		cx: "18",
+		cy: "6",
+		r: "3",
+		key: "1h7g24"
+	}],
+	["circle", {
+		cx: "6",
+		cy: "18",
+		r: "3",
+		key: "fqmcym"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LayoutDashboard = createLucideIcon("layout-dashboard", [
+	["rect", {
+		width: "7",
+		height: "9",
+		x: "3",
+		y: "3",
+		rx: "1",
+		key: "10lvy0"
+	}],
+	["rect", {
+		width: "7",
+		height: "5",
+		x: "14",
+		y: "3",
+		rx: "1",
+		key: "16une8"
+	}],
+	["rect", {
+		width: "7",
+		height: "9",
+		x: "14",
+		y: "12",
+		rx: "1",
+		key: "1hutg5"
+	}],
+	["rect", {
+		width: "7",
+		height: "5",
+		x: "3",
+		y: "16",
+		rx: "1",
+		key: "ldoo1y"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LoaderCircle = createLucideIcon("loader-circle", [["path", {
+	d: "M21 12a9 9 0 1 1-6.219-8.56",
+	key: "13zald"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LogOut = createLucideIcon("log-out", [
+	["path", {
+		d: "m16 17 5-5-5-5",
+		key: "1bji2h"
+	}],
+	["path", {
+		d: "M21 12H9",
+		key: "dn1m92"
+	}],
+	["path", {
+		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
+		key: "1uf3rs"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageSquare = createLucideIcon("message-square", [["path", {
+	d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+	key: "18887p"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MonitorPlay = createLucideIcon("monitor-play", [
+	["path", {
+		d: "M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z",
+		key: "vbtd3f"
+	}],
+	["path", {
+		d: "M12 17v4",
+		key: "1riwvh"
+	}],
+	["path", {
+		d: "M8 21h8",
+		key: "1ev6f3"
+	}],
+	["rect", {
+		x: "2",
+		y: "3",
+		width: "20",
+		height: "14",
+		rx: "2",
+		key: "x3v2xh"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Package = createLucideIcon("package", [
+	["path", {
+		d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z",
+		key: "1a0edw"
+	}],
+	["path", {
+		d: "M12 22V12",
+		key: "d0xqtd"
+	}],
+	["polyline", {
+		points: "3.29 7 12 12 20.71 7",
+		key: "ousv84"
+	}],
+	["path", {
+		d: "m7.5 4.27 9 5.15",
+		key: "1c824w"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Plus = createLucideIcon("plus", [["path", {
+	d: "M5 12h14",
+	key: "1ays0h"
+}], ["path", {
+	d: "M12 5v14",
+	key: "s699le"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Save = createLucideIcon("save", [
+	["path", {
+		d: "M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
+		key: "1c8476"
+	}],
+	["path", {
+		d: "M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7",
+		key: "1ydtos"
+	}],
+	["path", {
+		d: "M7 3v4a1 1 0 0 0 1 1h7",
+		key: "t51u73"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ShieldAlert = createLucideIcon("shield-alert", [
+	["path", {
+		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+		key: "oel41y"
+	}],
+	["path", {
+		d: "M12 8v4",
+		key: "1got3b"
+	}],
+	["path", {
+		d: "M12 16h.01",
+		key: "1drbdi"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Shield = createLucideIcon("shield", [["path", {
+	d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+	key: "oel41y"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Trash2 = createLucideIcon("trash-2", [
+	["path", {
+		d: "M10 11v6",
+		key: "nco0om"
+	}],
+	["path", {
+		d: "M14 11v6",
+		key: "outv1u"
+	}],
+	["path", {
+		d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6",
+		key: "miytrc"
+	}],
+	["path", {
+		d: "M3 6h18",
+		key: "d0wm0j"
+	}],
+	["path", {
+		d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+		key: "e791ji"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var UserPlus = createLucideIcon("user-plus", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}],
+	["line", {
+		x1: "19",
+		x2: "19",
+		y1: "8",
+		y2: "14",
+		key: "1bvyxn"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "11",
+		y2: "11",
+		key: "1shjgl"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Users = createLucideIcon("users", [
+	["path", {
+		d: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+		key: "1yyitq"
+	}],
+	["path", {
+		d: "M16 3.128a4 4 0 0 1 0 7.744",
+		key: "16gr8j"
+	}],
+	["path", {
+		d: "M22 21v-2a4 4 0 0 0-3-3.87",
+		key: "kshegd"
+	}],
+	["circle", {
+		cx: "9",
+		cy: "7",
+		r: "4",
+		key: "nufk8"
+	}]
+]);
+//#endregion
+//#region src/components/admin/AdminPrimitives.tsx
+var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
 var import_jsx_runtime = require_jsx_runtime();
 var inputCls = "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted";
 function AdminCard({ title, description, actions, children }) {
@@ -75,18 +503,24 @@ function SaveBar({ saving, savedAt, error, onSave, label = "Simpan Perubahan" })
 }
 function ImagePreview({ src, alt, bg = "#f8fafc", aspect = "aspect-[7/5]", contain = false }) {
 	const safe = src.trim() && isSafeImageUrl(src.trim()) ? src.trim() : "";
+	const [failed, setFailed] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		setFailed(false);
+	}, [safe]);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: `flex ${aspect} w-full items-center justify-center overflow-hidden rounded-lg border border-border`,
 		style: { backgroundColor: bg },
-		children: safe ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+		children: safe && !failed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 			src: safe,
 			alt,
-			className: `size-full ${contain ? "object-contain p-3" : "object-cover"}`
+			referrerPolicy: "no-referrer",
+			onError: () => setFailed(true),
+			className: `size-full ${contain ? "object-contain p-3" : "object-cover object-top"}`
 		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex flex-col items-center gap-1.5 p-3 text-center text-muted-foreground",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Image, { className: "size-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 				className: "text-[11px]",
-				children: "Tidak ada gambar"
+				children: failed ? "Gambar gagal dimuat" : "Tidak ada gambar"
 			})]
 		})
 	});
@@ -126,6 +560,8 @@ function formatNowTime() {
 		second: "2-digit"
 	});
 }
+//#endregion
+//#region src/components/admin/AdminSettingsEditors.tsx
 function BrandEditor({ initial, uid, onSaved }) {
 	const [form, setForm] = (0, import_react.useState)(initial);
 	const [saving, setSaving] = (0, import_react.useState)(false);
@@ -236,6 +672,7 @@ function BrandEditor({ initial, uid, onSaved }) {
 						["layanan", "Rute /layanan"],
 						["paketWebsite", "Rute /paket-website"],
 						["karya", "Rute /karya"],
+						["demo", "Rute /demo"],
 						["proses", "Rute /proses"],
 						["tentang", "Rute /tentang"],
 						["kontak", "Rute /kontak"]
@@ -1471,6 +1908,8 @@ function AdminUsersManager({ ownerUid, ownerEmail }) {
 		})]
 	});
 }
+//#endregion
+//#region src/components/admin/AdminCollectionEditors.tsx
 function swapOrder(list, fromIdx, toIdx) {
 	const a = list[fromIdx];
 	const b = list[toIdx];
@@ -2344,6 +2783,386 @@ function ProcessEditor({ items, uid, onSaved }) {
 		})
 	});
 }
+function DemosEditor({ uid, onSaved }) {
+	const [entries, setEntries] = (0, import_react.useState)([]);
+	const [loading, setLoading] = (0, import_react.useState)(true);
+	const [loadError, setLoadError] = (0, import_react.useState)(null);
+	const [expandedKey, setExpandedKey] = (0, import_react.useState)(null);
+	const [busyKey, setBusyKey] = (0, import_react.useState)(null);
+	const [shotBusyKey, setShotBusyKey] = (0, import_react.useState)(null);
+	const captureThumbnail = async (entry) => {
+		setShotBusyKey(entry.key);
+		try {
+			const shotUrl = await fetchAutoScreenshotUrl(entry.item.url);
+			updateLocal(entry.key, { thumbnail: shotUrl });
+			toast.success("Screenshot berhasil diambil. Klik Simpan Demo untuk menyimpan.");
+		} catch (e) {
+			toast.error(e instanceof Error ? e.message : "Gagal mengambil screenshot otomatis.");
+			console.error(e);
+		} finally {
+			setShotBusyKey(null);
+		}
+	};
+	const loadDemos = async () => {
+		setLoading(true);
+		setLoadError(null);
+		try {
+			const mapped = (await fetchAllDemosForAdmin()).map((item) => ({
+				key: item.id,
+				isNew: false,
+				item
+			}));
+			setEntries(mapped);
+			setExpandedKey((prev) => prev && mapped.some((e) => e.key === prev) ? prev : mapped[0]?.key ?? null);
+		} catch (e) {
+			setLoadError("Gagal memuat daftar demo dari database.");
+			console.error(e);
+		} finally {
+			setLoading(false);
+		}
+	};
+	(0, import_react.useEffect)(() => {
+		loadDemos();
+	}, []);
+	const updateLocal = (key, patch) => {
+		setEntries((prev) => prev.map((entry) => entry.key === key ? {
+			...entry,
+			item: {
+				...entry.item,
+				...patch
+			}
+		} : entry));
+	};
+	const addNew = () => {
+		const nextOrder = entries.length > 0 ? Math.max(...entries.map((e) => e.item.order)) + 1 : 0;
+		const tempId = slugifyId(`demo-${Date.now()}`, "demo");
+		const entry = {
+			key: tempId,
+			isNew: true,
+			item: {
+				id: tempId,
+				title: "Demo Website Baru",
+				category: "Business",
+				desc: "Deskripsi singkat tampilan dan tujuan demo website ini.",
+				url: "https://",
+				thumbnail: "",
+				featured: false,
+				published: true,
+				order: nextOrder
+			}
+		};
+		setEntries((prev) => [...prev, entry]);
+		setExpandedKey(entry.key);
+	};
+	const saveOne = async (entry) => {
+		const normalized = {
+			...entry.item,
+			id: entry.isNew ? slugifyId(entry.item.id || entry.item.title, "demo") : entry.item.id,
+			url: entry.item.url.trim(),
+			thumbnail: entry.item.thumbnail.trim()
+		};
+		if (entry.isNew && entries.some((other) => other.key !== entry.key && other.item.id === normalized.id)) {
+			toast.error(`Slug "${normalized.id}" sudah dipakai demo lain.`);
+			return;
+		}
+		const vErr = validateDemo(normalized);
+		if (vErr) {
+			toast.error(vErr);
+			return;
+		}
+		setBusyKey(entry.key);
+		try {
+			await saveDemoItem(normalized, uid);
+			await loadDemos();
+			await onSaved();
+			setExpandedKey(normalized.id);
+			toast.success(`Demo "${normalized.title}" tersimpan.`);
+		} catch (e) {
+			toast.error("Gagal menyimpan demo.");
+			console.error(e);
+		} finally {
+			setBusyKey(null);
+		}
+	};
+	const removeOne = async (entry) => {
+		if (entry.isNew) {
+			setEntries((prev) => prev.filter((e) => e.key !== entry.key));
+			return;
+		}
+		setBusyKey(entry.key);
+		try {
+			await deleteDemoItem(entry.item.id);
+			await loadDemos();
+			await onSaved();
+			toast.success("Demo dihapus.");
+		} catch (e) {
+			toast.error("Gagal menghapus demo.");
+			console.error(e);
+		} finally {
+			setBusyKey(null);
+		}
+	};
+	const move = async (idx, dir) => {
+		const entryA = entries[idx];
+		const entryB = entries[idx + dir];
+		if (!entryA || !entryB) return;
+		if (entryA.isNew || entryB.isNew) {
+			toast.error("Simpan demo baru terlebih dahulu sebelum mengubah urutan.");
+			return;
+		}
+		const swapped = swapOrder(entries.map((e) => e.item), idx, idx + dir);
+		if (!swapped) return;
+		setBusyKey(entryA.key);
+		try {
+			await Promise.all([saveDemoItem(swapped[0], uid), saveDemoItem(swapped[1], uid)]);
+			await loadDemos();
+			await onSaved();
+		} catch (e) {
+			toast.error("Gagal mengubah urutan demo.");
+			console.error(e);
+		} finally {
+			setBusyKey(null);
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdminCard, {
+		title: `Demo Website (${entries.length})`,
+		description: "Kelola daftar demo statis eksternal (Vercel / Netlify / Cloudflare). Setiap demo otomatis tampil di galeri /demo dan viewer /demo/<slug>.",
+		actions: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			type: "button",
+			onClick: addNew,
+			className: "inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1948bf]",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "size-4" }), " Tambah Demo"]
+		}),
+		children: loading ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "size-4 animate-spin text-primary" }), "Memuat daftar demo..."]
+		}) : loadError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700",
+			children: loadError
+		}) : entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "rounded-xl border border-dashed border-border bg-slate-50 px-6 py-10 text-center text-sm text-muted-foreground",
+			children: [
+				"Belum ada demo website. Klik ",
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Tambah Demo" }),
+				" untuk menambahkan demo pertama."
+			]
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "space-y-3",
+			children: entries.map((entry, idx) => {
+				const { item } = entry;
+				const open = expandedKey === entry.key;
+				const busy = busyKey === entry.key;
+				const safeUrl = isSafeHttpUrl(item.url.trim());
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "overflow-hidden rounded-xl border border-border bg-slate-50/50",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => setExpandedKey(open ? null : entry.key),
+							className: "flex min-w-0 flex-1 items-center gap-3 text-left",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "flex size-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-bold text-primary",
+									children: String(idx + 1).padStart(2, "0")
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate text-sm font-bold text-foreground",
+									children: item.title || "Tanpa Judul"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "hidden text-xs text-muted-foreground sm:inline",
+									children: item.category
+								}),
+								item.featured && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1 rounded-full bg-[#172b57] px-2 py-0.5 text-[10px] font-bold text-white",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Star, { className: "size-2.5" }), " Unggulan"]
+								}),
+								item.published ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "size-2.5" }), " Publik"]
+								}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, { className: "size-2.5" }), " Draft"]
+								}),
+								open ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronUp, { className: "size-4 shrink-0 text-muted-foreground" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "size-4 shrink-0 text-muted-foreground" })
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1",
+							children: [
+								!entry.isNew && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+									href: `/demo/${encodeURIComponent(item.id)}`,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									title: "Lihat Live Preview",
+									className: "rounded-md border border-border p-1.5 text-muted-foreground hover:border-primary hover:text-primary",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "size-3.5" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									disabled: idx === 0 || busy,
+									onClick: () => move(idx, -1),
+									"aria-label": "Naikkan urutan",
+									className: "rounded-md border border-border p-1.5 hover:bg-muted disabled:opacity-40",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUp, { className: "size-3.5" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									disabled: idx === entries.length - 1 || busy,
+									onClick: () => move(idx, 1),
+									"aria-label": "Turunkan urutan",
+									className: "rounded-md border border-border p-1.5 hover:bg-muted disabled:opacity-40",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDown, { className: "size-3.5" })
+								})
+							]
+						})]
+					}), open && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "grid gap-5 border-t border-border p-4 md:grid-cols-12",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-4 md:col-span-8",
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "grid gap-4 sm:grid-cols-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
+											label: "Judul Demo",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												className: "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted",
+												maxLength: CMS_LIMITS.demoTitle,
+												value: item.title,
+												onChange: (e) => updateLocal(entry.key, { title: e.target.value })
+											})
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
+											label: "Kategori",
+											hint: "Contoh: Food & Beverage, Apparel & Fashion",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												className: "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted",
+												maxLength: CMS_LIMITS.demoCategory,
+												value: item.category,
+												onChange: (e) => updateLocal(entry.key, { category: e.target.value })
+											})
+										})]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
+										label: "Slug / Path Viewer",
+										hint: entry.isNew ? "Hanya huruf kecil, angka, dan tanda hubung (-). Akan tampil di /demo/<slug>." : `URL viewer tetap: /demo/${item.id}`,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											className: `w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted ${!entry.isNew ? "bg-slate-100 text-muted-foreground" : ""}`,
+											maxLength: CMS_LIMITS.id,
+											readOnly: !entry.isNew,
+											value: item.id,
+											onChange: (e) => updateLocal(entry.key, { id: e.target.value }),
+											placeholder: "contoh: ruang-rasa-cafe"
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
+										label: "URL Hosting Demo",
+										hint: "Harus diawali https:// atau http:// (Vercel / Netlify / Cloudflare)",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												className: "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted",
+												maxLength: CMS_LIMITS.url,
+												value: item.url,
+												onChange: (e) => updateLocal(entry.key, { url: e.target.value }),
+												placeholder: "https://nama-demo.vercel.app"
+											}), safeUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+												href: item.url.trim(),
+												target: "_blank",
+												rel: "noopener noreferrer",
+												title: "Buka URL demo di tab baru",
+												className: "inline-flex shrink-0 items-center justify-center rounded-lg border border-border bg-white px-3 text-muted-foreground hover:border-primary hover:text-primary",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "size-4" })
+											})]
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
+										label: "Deskripsi Singkat (Opsional)",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+											className: `w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted min-h-[78px]`,
+											maxLength: CMS_LIMITS.demoDesc,
+											value: item.desc,
+											onChange: (e) => updateLocal(entry.key, { desc: e.target.value })
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Field, {
+										label: "URL Thumbnail (Opsional)",
+										hint: "Kosongkan untuk screenshot otomatis saat tampil di /demo, klik Ambil Otomatis untuk menyimpan link gambarnya, atau isi URL manual.",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex flex-wrap gap-2 sm:flex-nowrap",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												className: "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted",
+												maxLength: CMS_LIMITS.url,
+												value: item.thumbnail,
+												onChange: (e) => updateLocal(entry.key, { thumbnail: e.target.value }),
+												placeholder: "https://... atau /images/demo/..."
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												disabled: !safeUrl || shotBusyKey === entry.key || busy,
+												onClick: () => void captureThumbnail(entry),
+												className: "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary disabled:opacity-50",
+												children: [shotBusyKey === entry.key ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "size-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Camera, { className: "size-3.5" }), "Ambil Otomatis"]
+											})]
+										})
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex flex-wrap gap-6 pt-1",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "inline-flex cursor-pointer items-center gap-2 text-sm font-medium",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "checkbox",
+												className: "size-4 rounded border-border text-primary accent-primary",
+												checked: item.published,
+												onChange: (e) => updateLocal(entry.key, { published: e.target.checked })
+											}), "Tampilkan ke Publik (Published)"]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+											className: "inline-flex cursor-pointer items-center gap-2 text-sm font-medium",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "checkbox",
+												className: "size-4 rounded border-border text-primary accent-primary",
+												checked: item.featured,
+												onChange: (e) => updateLocal(entry.key, { featured: e.target.checked })
+											}), "Tandai Sebagai Demo Unggulan"]
+										})]
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-3 md:col-span-4",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePreview, {
+									src: item.thumbnail,
+									alt: `Thumbnail ${item.title}`,
+									aspect: "aspect-[16/10]"
+								}), !entry.isNew && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+									href: `/demo/${encodeURIComponent(item.id)}`,
+									target: "_blank",
+									rel: "noopener noreferrer",
+									className: "inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground hover:border-primary hover:text-primary",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "size-3.5" }), "Buka Live Preview"]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 md:col-span-12",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConfirmDeleteButton, {
+									disabled: busy,
+									onConfirm: () => removeOne(entry)
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: busy,
+									onClick: () => saveOne(entry),
+									className: "inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white hover:bg-[#1948bf] disabled:opacity-60",
+									children: [busy ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "size-3.5 animate-spin" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Save, { className: "size-3.5" }), "Simpan Demo"]
+								})]
+							})
+						]
+					})]
+				}, entry.key);
+			})
+		})
+	});
+}
+//#endregion
+//#region src/routes/admin.tsx?tsr-split=component
 var BASE_TABS = [
 	{
 		id: "overview",
@@ -2374,6 +3193,11 @@ var BASE_TABS = [
 		id: "works",
 		label: "Karya",
 		icon: ExternalLink
+	},
+	{
+		id: "demos",
+		label: "Demo Website",
+		icon: MonitorPlay
 	},
 	{
 		id: "process",
@@ -2685,7 +3509,7 @@ function AdminPage() {
 							className: "space-y-6",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "grid gap-4 sm:grid-cols-2 xl:grid-cols-4",
+									className: "grid gap-4 sm:grid-cols-2 xl:grid-cols-5",
 									children: [
 										{
 											label: "Total Layanan",
@@ -2701,6 +3525,11 @@ function AdminPage() {
 											label: "Portofolio Karya",
 											value: content.works.length,
 											tab: "works"
+										},
+										{
+											label: "Demo Website",
+											value: content.demos.length,
+											tab: "demos"
 										},
 										{
 											label: "Tahap Proses",
@@ -2819,6 +3648,10 @@ function AdminPage() {
 								uid: user.uid,
 								onSaved: refresh
 							})]
+						}),
+						activeTab === "demos" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DemosEditor, {
+							uid: user.uid,
+							onSaved: refresh
 						}),
 						activeTab === "process" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "space-y-6",

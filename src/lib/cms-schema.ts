@@ -1,5 +1,6 @@
 import {
   CONTACT_MESSAGE,
+  DEMOS,
   EMAIL,
   NAV,
   PACKAGES,
@@ -65,6 +66,9 @@ export const CMS_LIMITS = {
   workCat: 100,
   hexColor: 7,
   processTitle: 120,
+  demoTitle: 120,
+  demoCategory: 80,
+  demoDesc: 400,
   orderMax: 1000,
 } as const;
 
@@ -102,6 +106,7 @@ export interface NavLabels {
   layanan: string;
   paketWebsite: string;
   karya: string;
+  demo: string;
   proses: string;
   tentang: string;
   kontak: string;
@@ -227,6 +232,18 @@ export interface ProcessStepItem {
   order: number;
 }
 
+export interface DemoItem {
+  id: string;
+  title: string;
+  category: string;
+  desc: string;
+  url: string;
+  thumbnail: string;
+  featured: boolean;
+  published: boolean;
+  order: number;
+}
+
 export interface AdminUserRecord {
   uid: string;
   email: string;
@@ -243,6 +260,7 @@ export interface SiteContent {
   packages: PackageItem[];
   works: WorkItem[];
   processSteps: ProcessStepItem[];
+  demos: DemoItem[];
 }
 
 export const NAV_KEY_BY_ROUTE: Record<(typeof NAV)[number]["to"], keyof NavLabels> = {
@@ -250,6 +268,7 @@ export const NAV_KEY_BY_ROUTE: Record<(typeof NAV)[number]["to"], keyof NavLabel
   "/layanan": "layanan",
   "/paket-website": "paketWebsite",
   "/karya": "karya",
+  "/demo": "demo",
   "/proses": "proses",
   "/tentang": "tentang",
   "/kontak": "kontak",
@@ -274,6 +293,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       layanan: "Layanan",
       paketWebsite: "Paket Website",
       karya: "Karya",
+      demo: "Demo",
       proses: "Proses",
       tentang: "Tentang",
       kontak: "Kontak",
@@ -379,6 +399,17 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     desc: step.desc,
     order: i,
   })),
+  demos: DEMOS.map((d, i) => ({
+    id: d.id,
+    title: d.title,
+    category: d.category,
+    desc: d.desc,
+    url: d.url,
+    thumbnail: d.thumbnail ?? "",
+    featured: Boolean(d.featured),
+    published: d.published,
+    order: i,
+  })),
 };
 
 export function buildWaUrl(waNumber: string, message: string): string {
@@ -398,6 +429,69 @@ export function buildPackageWaUrl(waNumber: string, pkg: { name: string; price: 
     waNumber,
     `Halo Vektora Digital, saya tertarik dengan Paket Website ${pkg.name} (mulai ${pkg.price}). Bisa saya mendapatkan informasi lebih lanjut?`,
   );
+}
+
+export function buildDemoWaUrl(waNumber: string, demoTitle: string): string {
+  return buildWaUrl(
+    waNumber,
+    `Halo Vektora Digital, saya tertarik membuat website serupa dengan demo "${demoTitle}". Bisa saya mendapatkan informasi lebih lanjut?`,
+  );
+}
+
+const MICROLINK_SCREENSHOT_BASE = "https://api.microlink.io/";
+
+export function buildAutoScreenshotUrl(targetUrl: string): string {
+  const clean = targetUrl.trim();
+  if (!isSafeHttpUrl(clean)) return "";
+  const params = new URLSearchParams({
+    url: clean,
+    screenshot: "true",
+    meta: "false",
+    embed: "screenshot.url",
+    "viewport.width": "1280",
+    "viewport.height": "800",
+    "viewport.deviceScaleFactor": "1",
+  });
+  return `${MICROLINK_SCREENSHOT_BASE}?${params.toString()}`;
+}
+
+export async function fetchAutoScreenshotUrl(targetUrl: string): Promise<string> {
+  const clean = targetUrl.trim();
+  if (!isSafeHttpUrl(clean)) {
+    throw new Error("Isi URL demo yang valid (diawali https:// atau http://) terlebih dahulu.");
+  }
+  const params = new URLSearchParams({
+    url: clean,
+    screenshot: "true",
+    meta: "false",
+    "viewport.width": "1280",
+    "viewport.height": "800",
+    "viewport.deviceScaleFactor": "1",
+  });
+  const res = await fetch(`${MICROLINK_SCREENSHOT_BASE}?${params.toString()}`, {
+    method: "GET",
+    referrerPolicy: "no-referrer",
+  });
+  if (res.status === 429) {
+    throw new Error("Batas pengambilan screenshot otomatis sementara penuh. Coba lagi sebentar.");
+  }
+  if (!res.ok) {
+    throw new Error("Gagal mengambil screenshot dari layanan otomatis.");
+  }
+  const payload = (await res.json()) as {
+    status?: unknown;
+    data?: { screenshot?: { url?: unknown } };
+  };
+  const shotUrl = payload.data?.screenshot?.url;
+  if (
+    payload.status !== "success" ||
+    typeof shotUrl !== "string" ||
+    !isSafeHttpUrl(shotUrl) ||
+    !isSafeImageUrl(shotUrl)
+  ) {
+    throw new Error("Screenshot tidak tersedia untuk URL tersebut.");
+  }
+  return shotUrl;
 }
 
 export function validateBrand(data: BrandSettings): string | null {
@@ -539,6 +633,31 @@ export function validateProcessStep(item: ProcessStepItem): string | null {
   }
   if (!item.desc.trim() || item.desc.length > CMS_LIMITS.descLong) {
     return "Deskripsi tahap wajib diisi (maks 600 karakter).";
+  }
+  if (!Number.isFinite(item.order) || item.order < 0 || item.order > CMS_LIMITS.orderMax) {
+    return "Urutan harus antara 0 sampai 1000.";
+  }
+  return null;
+}
+
+export function validateDemo(item: DemoItem): string | null {
+  if (!ID_PATTERN.test(item.id) || item.id.length > CMS_LIMITS.id) {
+    return "Slug/ID demo hanya boleh berisi huruf, angka, tanda hubung (-), atau garis bawah (_).";
+  }
+  if (!item.title.trim() || item.title.length > CMS_LIMITS.demoTitle) {
+    return "Judul demo wajib diisi (maks 120 karakter).";
+  }
+  if (!item.category.trim() || item.category.length > CMS_LIMITS.demoCategory) {
+    return "Kategori demo wajib diisi (maks 80 karakter).";
+  }
+  if (item.desc.length > CMS_LIMITS.demoDesc) {
+    return "Deskripsi demo maksimal 400 karakter.";
+  }
+  if (!isSafeHttpUrl(item.url.trim())) {
+    return "URL demo harus diawali https:// atau http://.";
+  }
+  if (!isSafeImageUrl(item.thumbnail.trim())) {
+    return "URL thumbnail harus kosong, path lokal (/images/...), atau https:// / http://.";
   }
   if (!Number.isFinite(item.order) || item.order < 0 || item.order > CMS_LIMITS.orderMax) {
     return "Urutan harus antara 0 sampai 1000.";

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Check, Image as ImageIcon, Loader2, Save, Trash2 } from "lucide-react";
 import { isSafeImageUrl } from "@/lib/cms-schema";
 
@@ -105,21 +105,31 @@ export function ImagePreview({
   contain?: boolean;
 }) {
   const safe = src.trim() && isSafeImageUrl(src.trim()) ? src.trim() : "";
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [safe]);
+
   return (
     <div
       className={`flex ${aspect} w-full items-center justify-center overflow-hidden rounded-lg border border-border`}
       style={{ backgroundColor: bg }}
     >
-      {safe ? (
+      {safe && !failed ? (
         <img
           src={safe}
           alt={alt}
-          className={`size-full ${contain ? "object-contain p-3" : "object-cover"}`}
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className={`size-full ${contain ? "object-contain p-3" : "object-cover object-top"}`}
         />
       ) : (
         <div className="flex flex-col items-center gap-1.5 p-3 text-center text-muted-foreground">
           <ImageIcon className="size-5" />
-          <span className="text-[11px]">Tidak ada gambar</span>
+          <span className="text-[11px]">
+            {failed ? "Gambar gagal dimuat" : "Tidak ada gambar"}
+          </span>
         </div>
       )}
     </div>

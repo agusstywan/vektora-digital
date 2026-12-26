@@ -1,14 +1,15 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
-import { o as SiteContentProvider } from "./SiteContentProvider-CeRbMqt4.mjs";
+import { o as SiteContentProvider } from "./SiteContentProvider-B9TI4pPz.mjs";
 import { S as useRouter, _ as Outlet, b as createRootRouteWithContext, f as Scripts, g as createRouter, m as useRouterState, p as HeadContent, v as lazyRouteComponent, x as Link, y as createFileRoute } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as Toaster } from "../_libs/sonner.mjs";
-import { n as Footer, r as Header } from "./Layout-BXqfjNPz.mjs";
+import { n as seo, t as Route$10 } from "./demo._slug-oT-iwe1V.mjs";
+import { n as Footer, r as Header } from "./Layout-4Cac6PoX.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-DSIDTaE_.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-BvmBGHk0.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-DlMNWBPs.css";
+var styles_default = "/assets/styles-Bb9Q3D1R.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -108,7 +109,7 @@ function ErrorComponent({ error, reset }) {
 		})
 	});
 }
-var Route$8 = createRootRouteWithContext()({
+var Route$9 = createRootRouteWithContext()({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -168,12 +169,13 @@ function RootShell({ children }) {
 	});
 }
 function RootComponent() {
-	const { queryClient } = Route$8.useRouteContext();
+	const { queryClient } = Route$9.useRouteContext();
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
 	const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+	const isDemoViewerRoute = pathname.startsWith("/demo/") && pathname.length > 6;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QueryClientProvider, {
 		client: queryClient,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SiteContentProvider, { children: [isAdminRoute ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SiteContentProvider, { children: [isAdminRoute || isDemoViewerRoute ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 				href: "#main",
 				className: "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground",
@@ -191,36 +193,13 @@ function RootComponent() {
 		})] })
 	});
 }
-var seo = (title, description) => ({ meta: [
-	{ title },
-	{
-		name: "description",
-		content: description
-	},
-	{
-		property: "og:title",
-		content: title
-	},
-	{
-		property: "og:description",
-		content: description
-	},
-	{
-		property: "og:type",
-		content: "website"
-	},
-	{
-		name: "twitter:card",
-		content: "summary_large_image"
-	}
-] });
-var $$splitComponentImporter$7 = () => import("./routes-BlXehDcL.mjs");
-var Route$7 = createFileRoute("/")({
+var $$splitComponentImporter$8 = () => import("./routes-CEQMSoo4.mjs");
+var Route$8 = createFileRoute("/")({
 	head: () => seo("Vektora Digital — Your Branding Solutions", "Vektora Digital membantu bisnis membangun identitas visual, desain profesional, dan solusi website untuk brand yang ingin berkembang."),
-	component: lazyRouteComponent($$splitComponentImporter$7, "component")
+	component: lazyRouteComponent($$splitComponentImporter$8, "component")
 });
-var $$splitComponentImporter$6 = () => import("./admin-Bo0FHEUk.mjs");
-var Route$6 = createFileRoute("/admin")({
+var $$splitComponentImporter$7 = () => import("./admin-DUL6hwRp.mjs");
+var Route$7 = createFileRoute("/admin")({
 	head: () => ({ meta: [
 		{ title: "Panel Admin — Vektora Digital" },
 		{
@@ -236,81 +215,105 @@ var Route$6 = createFileRoute("/admin")({
 			content: "no-referrer"
 		}
 	] }),
+	component: lazyRouteComponent($$splitComponentImporter$7, "component")
+});
+var $$splitComponentImporter$6 = () => import("./karya-32rs82AP.mjs");
+var Route$6 = createFileRoute("/karya")({
+	head: () => seo("Karya — Vektora Digital", "Beberapa brand dan bisnis yang pernah dibantu Vektora Digital."),
 	component: lazyRouteComponent($$splitComponentImporter$6, "component")
 });
-var $$splitComponentImporter$5 = () => import("./karya-CQynkXYO.mjs");
-var Route$5 = createFileRoute("/karya")({
-	head: () => seo("Karya — Vektora Digital", "Beberapa brand dan bisnis yang pernah dibantu Vektora Digital."),
+var $$splitComponentImporter$5 = () => import("./kontak-C6Ci5UA5.mjs");
+var Route$5 = createFileRoute("/kontak")({
+	head: () => seo("Kontak — Vektora Digital", "Hubungi Vektora Digital via WhatsApp 085643672009 atau email agosst7@gmail.com."),
 	component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-var $$splitComponentImporter$4 = () => import("./kontak-CVZaTK0n.mjs");
-var Route$4 = createFileRoute("/kontak")({
-	head: () => seo("Kontak — Vektora Digital", "Hubungi Vektora Digital via WhatsApp 085643672009 atau email agosst7@gmail.com."),
+var $$splitComponentImporter$4 = () => import("./layanan-BZOYO0WO.mjs");
+var Route$4 = createFileRoute("/layanan")({
+	head: () => seo("Layanan — Vektora Digital", "Brand identity, desain media sosial, branding kit, website, dan solusi e-commerce dari Vektora Digital."),
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-var $$splitComponentImporter$3 = () => import("./layanan-E5qOoJNO.mjs");
-var Route$3 = createFileRoute("/layanan")({
-	head: () => seo("Layanan — Vektora Digital", "Brand identity, desain media sosial, branding kit, website, dan solusi e-commerce dari Vektora Digital."),
+var $$splitComponentImporter$3 = () => import("./paket-website-BWULE3BN.mjs");
+var Route$3 = createFileRoute("/paket-website")({
+	head: () => seo("Paket Website — Vektora Digital", "Paket website Vektora Digital mulai Rp300.000 — BASIC, STARTER, PRO, PREMIUM, dan CUSTOM."),
 	component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-var $$splitComponentImporter$2 = () => import("./paket-website-BrK3BBtT.mjs");
-var Route$2 = createFileRoute("/paket-website")({
-	head: () => seo("Paket Website — Vektora Digital", "Paket website Vektora Digital mulai Rp300.000 — BASIC, STARTER, PRO, PREMIUM, dan CUSTOM."),
+var $$splitComponentImporter$2 = () => import("./proses-BhLJHqRe.mjs");
+var Route$2 = createFileRoute("/proses")({
+	head: () => seo("Proses — Vektora Digital", "Lima tahap kerja Vektora Digital: discovery, creative direction, design & development, review, dan final delivery."),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./proses-C5Fdky7R.mjs");
-var Route$1 = createFileRoute("/proses")({
-	head: () => seo("Proses — Vektora Digital", "Lima tahap kerja Vektora Digital: discovery, creative direction, design & development, review, dan final delivery."),
+var $$splitComponentImporter$1 = () => import("./tentang-pwwmmZS2.mjs");
+var Route$1 = createFileRoute("/tentang")({
+	head: () => seo("Tentang — Vektora Digital", "Vektora Digital membantu bisnis menerjemahkan ide dan karakter menjadi solusi kreatif yang relevan."),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./tentang-CM0U7rkw.mjs");
-var Route = createFileRoute("/tentang")({
-	head: () => seo("Tentang — Vektora Digital", "Vektora Digital membantu bisnis menerjemahkan ide dan karakter menjadi solusi kreatif yang relevan."),
+var $$splitComponentImporter = () => import("./demo.index-Bq95RaeM.mjs");
+var Route = createFileRoute("/demo/")({
+	head: () => seo("Demo Website — Vektora Digital", "Lihat live preview demo website buatan Vektora Digital untuk berbagai kategori bisnis."),
 	component: lazyRouteComponent($$splitComponentImporter, "component")
 });
+var IndexRoute = Route$8.update({
+	id: "/",
+	path: "/",
+	getParentRoute: () => Route$9
+});
+var AdminRoute = Route$7.update({
+	id: "/admin",
+	path: "/admin",
+	getParentRoute: () => Route$9
+});
+var KaryaRoute = Route$6.update({
+	id: "/karya",
+	path: "/karya",
+	getParentRoute: () => Route$9
+});
+var KontakRoute = Route$5.update({
+	id: "/kontak",
+	path: "/kontak",
+	getParentRoute: () => Route$9
+});
+var LayananRoute = Route$4.update({
+	id: "/layanan",
+	path: "/layanan",
+	getParentRoute: () => Route$9
+});
+var PaketWebsiteRoute = Route$3.update({
+	id: "/paket-website",
+	path: "/paket-website",
+	getParentRoute: () => Route$9
+});
+var ProsesRoute = Route$2.update({
+	id: "/proses",
+	path: "/proses",
+	getParentRoute: () => Route$9
+});
+var TentangRoute = Route$1.update({
+	id: "/tentang",
+	path: "/tentang",
+	getParentRoute: () => Route$9
+});
+var DemoIndexRoute = Route.update({
+	id: "/demo/",
+	path: "/demo/",
+	getParentRoute: () => Route$9
+});
 var rootRouteChildren = {
-	IndexRoute: Route$7.update({
-		id: "/",
-		path: "/",
-		getParentRoute: () => Route$8
+	IndexRoute,
+	AdminRoute,
+	KaryaRoute,
+	KontakRoute,
+	LayananRoute,
+	PaketWebsiteRoute,
+	ProsesRoute,
+	TentangRoute,
+	DemoSlugRoute: Route$10.update({
+		id: "/demo/$slug",
+		path: "/demo/$slug",
+		getParentRoute: () => Route$9
 	}),
-	AdminRoute: Route$6.update({
-		id: "/admin",
-		path: "/admin",
-		getParentRoute: () => Route$8
-	}),
-	KaryaRoute: Route$5.update({
-		id: "/karya",
-		path: "/karya",
-		getParentRoute: () => Route$8
-	}),
-	KontakRoute: Route$4.update({
-		id: "/kontak",
-		path: "/kontak",
-		getParentRoute: () => Route$8
-	}),
-	LayananRoute: Route$3.update({
-		id: "/layanan",
-		path: "/layanan",
-		getParentRoute: () => Route$8
-	}),
-	PaketWebsiteRoute: Route$2.update({
-		id: "/paket-website",
-		path: "/paket-website",
-		getParentRoute: () => Route$8
-	}),
-	ProsesRoute: Route$1.update({
-		id: "/proses",
-		path: "/proses",
-		getParentRoute: () => Route$8
-	}),
-	TentangRoute: Route.update({
-		id: "/tentang",
-		path: "/tentang",
-		getParentRoute: () => Route$8
-	})
+	DemoIndexRoute
 };
-var routeTree = Route$8._addFileChildren(rootRouteChildren)._addFileTypes();
+var routeTree = Route$9._addFileChildren(rootRouteChildren)._addFileTypes();
 var getRouter = () => {
 	const queryClient = new QueryClient();
 	return createRouter({

@@ -91,12 +91,13 @@ service cloud.firestore {
 
     function isValidNavLabels(m) {
       return m is map &&
-        m.keys().hasAll(['home', 'layanan', 'paketWebsite', 'karya', 'proses', 'tentang', 'kontak']) &&
-        m.keys().hasOnly(['home', 'layanan', 'paketWebsite', 'karya', 'proses', 'tentang', 'kontak']) &&
+        m.keys().hasAll(['home', 'layanan', 'paketWebsite', 'karya', 'demo', 'proses', 'tentang', 'kontak']) &&
+        m.keys().hasOnly(['home', 'layanan', 'paketWebsite', 'karya', 'demo', 'proses', 'tentang', 'kontak']) &&
         isStr(m.home, 1, 40) &&
         isStr(m.layanan, 1, 40) &&
         isStr(m.paketWebsite, 1, 40) &&
         isStr(m.karya, 1, 40) &&
+        isStr(m.demo, 1, 40) &&
         isStr(m.proses, 1, 40) &&
         isStr(m.tentang, 1, 40) &&
         isStr(m.kontak, 1, 40);
@@ -309,6 +310,24 @@ service cloud.firestore {
         isValidAuditFields(data);
     }
 
+    function isValidDemo(data) {
+      return data.keys().hasAll([
+          'title', 'category', 'desc', 'url', 'thumbnail', 'featured', 'published', 'order', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'category', 'desc', 'url', 'thumbnail', 'featured', 'published', 'order', 'updatedAt', 'updatedBy'
+        ]) &&
+        isStr(data.title, 1, 120) &&
+        isStr(data.category, 1, 80) &&
+        isStr(data.desc, 0, 400) &&
+        isSafeHttpUrl(data.url) &&
+        isSafeImageUrl(data.thumbnail) &&
+        data.featured is bool &&
+        data.published is bool &&
+        isValidOrder(data.order) &&
+        isValidAuditFields(data);
+    }
+
     // ---- Admins Registry (strictly admin-only, PII isolated) ----
     match /admins/{uid} {
       allow get: if isValidId(uid) && isAdmin();
@@ -381,6 +400,17 @@ service cloud.firestore {
       allow update: if isSignedIn() && isValidId(stepId) && isValidProcessStep(incoming()) && isAdmin() &&
         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'desc', 'order', 'updatedAt', 'updatedBy']);
       allow delete: if isValidId(stepId) && isAdmin();
+    }
+
+    match /demos/{demoId} {
+      allow get: if isValidId(demoId) && (resource == null || resource.data.published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isSignedIn() && isValidId(demoId) && isValidDemo(incoming()) && isAdmin();
+      allow update: if isSignedIn() && isValidId(demoId) && isValidDemo(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'desc', 'url', 'thumbnail', 'featured', 'published', 'order', 'updatedAt', 'updatedBy'
+        ]);
+      allow delete: if isValidId(demoId) && isAdmin();
     }
   }
 }

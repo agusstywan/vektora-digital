@@ -9,6 +9,7 @@ import {
   query,
   serverTimestamp,
   setDoc,
+  where,
   writeBatch,
 } from "firebase/firestore";
 import type { User } from "firebase/auth";
@@ -26,6 +27,7 @@ import {
   type BrandSettings,
   type CmsSettingId,
   type ContactSettings,
+  type DemoItem,
   type HeadersSettings,
   type HeroSettings,
   type PackageItem,
@@ -75,6 +77,7 @@ function parseBrand(raw: Record<string, unknown>): BrandSettings {
       layanan: asString(rawNav["layanan"], def.navLabels.layanan),
       paketWebsite: asString(rawNav["paketWebsite"], def.navLabels.paketWebsite),
       karya: asString(rawNav["karya"], def.navLabels.karya),
+      demo: asString(rawNav["demo"], def.navLabels.demo),
       proses: asString(rawNav["proses"], def.navLabels.proses),
       tentang: asString(rawNav["tentang"], def.navLabels.tentang),
       kontak: asString(rawNav["kontak"], def.navLabels.kontak),
@@ -288,10 +291,63 @@ export async function fetchSiteContent(): Promise<FetchSiteContentResult> {
     handleFirestoreError(error, OperationType.LIST, "process_steps");
   }
 
+  let demos = DEFAULT_SITE_CONTENT.demos;
+  try {
+    // Filter published == true without orderBy to avoid requiring a composite index.
+    const demosSnap = await getDocs(
+      query(collection(db, "demos"), where("published", "==", true), limit(50)),
+    );
+    if (!demosSnap.empty) {
+      hasSeededDocs = true;
+      demos = demosSnap.docs
+        .map((d, idx) => parseDemoDoc(d.id, d.data() as Record<string, unknown>, idx))
+        .sort((a, b) => a.order - b.order);
+    }
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, "demos");
+  }
+
   return {
-    content: { brand, hero, about, contact, headers, services, packages, works, processSteps },
+    content: {
+      brand,
+      hero,
+      about,
+      contact,
+      headers,
+      services,
+      packages,
+      works,
+      processSteps,
+      demos,
+    },
     hasSeededDocs,
   };
+}
+
+function parseDemoDoc(id: string, raw: Record<string, unknown>, fallbackOrder: number): DemoItem {
+  return {
+    id,
+    title: asString(raw["title"], ""),
+    category: asString(raw["category"], ""),
+    desc: asString(raw["desc"], ""),
+    url: asString(raw["url"], ""),
+    thumbnail: asString(raw["thumbnail"], ""),
+    featured: asBool(raw["featured"], false),
+    published: asBool(raw["published"], true),
+    order: asNumber(raw["order"], fallbackOrder),
+  };
+}
+
+export async function fetchAllDemosForAdmin(): Promise<DemoItem[]> {
+  try {
+    const snap = await getDocs(query(collection(getDb(), "demos"), limit(50)));
+    if (snap.empty) return DEFAULT_SITE_CONTENT.demos;
+    return snap.docs
+      .map((d, idx) => parseDemoDoc(d.id, d.data() as Record<string, unknown>, idx))
+      .sort((a, b) => a.order - b.order);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, "demos");
+  }
 }
 
 export async function saveSiteSetting<K extends CmsSettingId>(
@@ -417,6 +473,35 @@ export async function deleteProcessStepItem(id: string): Promise<void> {
   }
 }
 
+export async function saveDemoItem(item: DemoItem, uid: string): Promise<void> {
+  const path = `demos/${item.id}`;
+  try {
+    await setDoc(doc(getDb(), "demos", item.id), {
+      title: item.title.trim(),
+      category: item.category.trim(),
+      desc: item.desc.trim(),
+      url: item.url.trim(),
+      thumbnail: item.thumbnail.trim(),
+      featured: item.featured,
+      published: item.published,
+      order: item.order,
+      updatedAt: serverTimestamp(),
+      updatedBy: uid,
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function deleteDemoItem(id: string): Promise<void> {
+  const path = `demos/${id}`;
+  try {
+    await deleteDoc(doc(getDb(), "demos", id));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
 export async function seedAllDefaultsToFirestore(uid: string): Promise<void> {
   const db = getDb();
   try {
@@ -468,6 +553,19 @@ export async function seedAllDefaultsToFirestore(uid: string): Promise<void> {
         title: step.title,
         desc: step.desc,
         order: step.order,
+        ...meta,
+      });
+    }
+    for (const demo of DEFAULT_SITE_CONTENT.demos) {
+      batch.set(doc(db, "demos", demo.id), {
+        title: demo.title,
+        category: demo.category,
+        desc: demo.desc,
+        url: demo.url,
+        thumbnail: demo.thumbnail,
+        featured: demo.featured,
+        published: demo.published,
+        order: demo.order,
         ...meta,
       });
     }

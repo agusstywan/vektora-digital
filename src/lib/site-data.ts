@@ -17,6 +17,7 @@ export const NAV = [
   { to: "/layanan", label: "Layanan" },
   { to: "/paket-website", label: "Paket Website" },
   { to: "/karya", label: "Karya" },
+  { to: "/demo", label: "Demo" },
   { to: "/proses", label: "Proses" },
   { to: "/tentang", label: "Tentang" },
   { to: "/kontak", label: "Kontak" },
@@ -147,4 +148,51 @@ export const PROCESS = [
   { title: "Design & Development", desc: "Mewujudkan konsep menjadi desain dan website yang rapi serta fungsional." },
   { title: "Review & Refinement", desc: "Meninjau hasil bersama dan menyempurnakan detail sesuai masukan." },
   { title: "Final Delivery", desc: "Menyerahkan file final atau meluncurkan website, siap digunakan." },
+];
+
+export type Demo = {
+  id: string;
+  title: string;
+  category: string;
+  desc: string;
+  url: string;
+  thumbnail?: string;
+  featured?: boolean;
+  published: boolean;
+};
+
+export const DEMOS: Demo[] = [
+  {
+    id: "ruang-rasa-cafe",
+    title: "Ruang Rasa Cafe",
+    category: "Food & Beverage",
+    desc: "Demo website kafe modern dengan tampilan menu, suasana tempat, dan tombol pemesanan.",
+    url: "https://ruangrasacafe.vercel.app",
+    featured: true,
+    published: true,
+  },
+  {
+    id: "demo-web-kaos",
+    title: "Demo Web Kaos",
+    category: "Apparel & Fashion",
+    desc: "Demo website brand kaos & konveksi custom dengan katalog produk yang rapi dan responsif.",
+    url: "https://demo-webkaos.vercel.app",
+    published: true,
+  },
+  {
+    id: "demo-web-kue",
+    title: "Demo Web Kue",
+    category: "Bakery & Cake",
+    desc: "Demo website toko kue dengan galeri produk menggugah selera dan alur pesan cepat via WhatsApp.",
+    url: "https://demo-webkue.vercel.app",
+    published: true,
+  },
+  {
+    id: "sora-dental",
+    title: "Sora Dental",
+    category: "Klinik & Kesehatan",
+    desc: "Demo website klinik gigi profesional lengkap dengan daftar layanan perawatan dan reservasi.",
+    url: "https://sora-dental.vercel.app",
+    published: true,
+  },
 ];

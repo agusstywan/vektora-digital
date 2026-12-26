@@ -1,23 +1,30 @@
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, ChevronUp, Loader2, Plus, Save, Star, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Camera, ChevronDown, ChevronUp, ExternalLink, Eye, EyeOff, Loader2, Plus, Save, Star, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   CMS_LIMITS,
+  fetchAutoScreenshotUrl,
+  isSafeHttpUrl,
   slugifyId,
+  validateDemo,
   validatePackage,
   validateProcessStep,
   validateService,
   validateWork,
+  type DemoItem,
   type PackageItem,
   type ProcessStepItem,
   type ServiceItem,
   type WorkItem,
 } from "@/lib/cms-schema";
 import {
+  deleteDemoItem,
   deletePackageItem,
   deleteProcessStepItem,
   deleteServiceItem,
   deleteWorkItem,
+  fetchAllDemosForAdmin,
+  saveDemoItem,
   savePackageItem,
   saveProcessStepItem,
   saveServiceItem,
@@ -808,6 +815,444 @@ export function ProcessEditor({
           );
         })}
       </div>
+    </AdminCard>
+  );
+}
+
+interface DemoEntry {
+  key: string;
+  isNew: boolean;
+  item: DemoItem;
+}
+
+export function DemosEditor({
+  uid,
+  onSaved,
+}: {
+  uid: string;
+  onSaved: () => Promise<void>;
+}) {
+  const [entries, setEntries] = useState<DemoEntry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
+  const [busyKey, setBusyKey] = useState<string | null>(null);
+  const [shotBusyKey, setShotBusyKey] = useState<string | null>(null);
+
+  const captureThumbnail = async (entry: DemoEntry) => {
+    setShotBusyKey(entry.key);
+    try {
+      const shotUrl = await fetchAutoScreenshotUrl(entry.item.url);
+      updateLocal(entry.key, { thumbnail: shotUrl });
+      toast.success("Screenshot berhasil diambil. Klik Simpan Demo untuk menyimpan.");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Gagal mengambil screenshot otomatis.");
+      console.error(e);
+    } finally {
+      setShotBusyKey(null);
+    }
+  };
+
+  const loadDemos = async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const rows = await fetchAllDemosForAdmin();
+      const mapped = rows.map((item) => ({ key: item.id, isNew: false, item }));
+      setEntries(mapped);
+      setExpandedKey((prev) =>
+        prev && mapped.some((e) => e.key === prev) ? prev : (mapped[0]?.key ?? null),
+      );
+    } catch (e) {
+      setLoadError("Gagal memuat daftar demo dari database.");
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadDemos();
+  }, []);
+
+  const updateLocal = (key: string, patch: Partial<DemoItem>) => {
+    setEntries((prev) =>
+      prev.map((entry) =>
+        entry.key === key ? { ...entry, item: { ...entry.item, ...patch } } : entry,
+      ),
+    );
+  };
+
+  const addNew = () => {
+    const nextOrder =
+      entries.length > 0 ? Math.max(...entries.map((e) => e.item.order)) + 1 : 0;
+    const tempId = slugifyId(`demo-${Date.now()}`, "demo");
+    const entry: DemoEntry = {
+      key: tempId,
+      isNew: true,
+      item: {
+        id: tempId,
+        title: "Demo Website Baru",
+        category: "Business",
+        desc: "Deskripsi singkat tampilan dan tujuan demo website ini.",
+        url: "https://",
+        thumbnail: "",
+        featured: false,
+        published: true,
+        order: nextOrder,
+      },
+    };
+    setEntries((prev) => [...prev, entry]);
+    setExpandedKey(entry.key);
+  };
+
+  const saveOne = async (entry: DemoEntry) => {
+    const normalized: DemoItem = {
+      ...entry.item,
+      id: entry.isNew ? slugifyId(entry.item.id || entry.item.title, "demo") : entry.item.id,
+      url: entry.item.url.trim(),
+      thumbnail: entry.item.thumbnail.trim(),
+    };
+    if (
+      entry.isNew &&
+      entries.some((other) => other.key !== entry.key && other.item.id === normalized.id)
+    ) {
+      toast.error(`Slug "${normalized.id}" sudah dipakai demo lain.`);
+      return;
+    }
+    const vErr = validateDemo(normalized);
+    if (vErr) {
+      toast.error(vErr);
+      return;
+    }
+    setBusyKey(entry.key);
+    try {
+      await saveDemoItem(normalized, uid);
+      await loadDemos();
+      await onSaved();
+      setExpandedKey(normalized.id);
+      toast.success(`Demo "${normalized.title}" tersimpan.`);
+    } catch (e) {
+      toast.error("Gagal menyimpan demo.");
+      console.error(e);
+    } finally {
+      setBusyKey(null);
+    }
+  };
+
+  const removeOne = async (entry: DemoEntry) => {
+    if (entry.isNew) {
+      setEntries((prev) => prev.filter((e) => e.key !== entry.key));
+      return;
+    }
+    setBusyKey(entry.key);
+    try {
+      await deleteDemoItem(entry.item.id);
+      await loadDemos();
+      await onSaved();
+      toast.success("Demo dihapus.");
+    } catch (e) {
+      toast.error("Gagal menghapus demo.");
+      console.error(e);
+    } finally {
+      setBusyKey(null);
+    }
+  };
+
+  const move = async (idx: number, dir: -1 | 1) => {
+    const entryA = entries[idx];
+    const entryB = entries[idx + dir];
+    if (!entryA || !entryB) return;
+    if (entryA.isNew || entryB.isNew) {
+      toast.error("Simpan demo baru terlebih dahulu sebelum mengubah urutan.");
+      return;
+    }
+    const swapped = swapOrder(
+      entries.map((e) => e.item),
+      idx,
+      idx + dir,
+    );
+    if (!swapped) return;
+    setBusyKey(entryA.key);
+    try {
+      await Promise.all([saveDemoItem(swapped[0], uid), saveDemoItem(swapped[1], uid)]);
+      await loadDemos();
+      await onSaved();
+    } catch (e) {
+      toast.error("Gagal mengubah urutan demo.");
+      console.error(e);
+    } finally {
+      setBusyKey(null);
+    }
+  };
+
+  return (
+    <AdminCard
+      title={`Demo Website (${entries.length})`}
+      description="Kelola daftar demo statis eksternal (Vercel / Netlify / Cloudflare). Setiap demo otomatis tampil di galeri /demo dan viewer /demo/<slug>."
+      actions={
+        <button
+          type="button"
+          onClick={addNew}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1948bf]"
+        >
+          <Plus className="size-4" /> Tambah Demo
+        </button>
+      }
+    >
+      {loading ? (
+        <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
+          <Loader2 className="size-4 animate-spin text-primary" />
+          Memuat daftar demo...
+        </div>
+      ) : loadError ? (
+        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {loadError}
+        </div>
+      ) : entries.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-border bg-slate-50 px-6 py-10 text-center text-sm text-muted-foreground">
+          Belum ada demo website. Klik <strong>Tambah Demo</strong> untuk menambahkan demo pertama.
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {entries.map((entry, idx) => {
+            const { item } = entry;
+            const open = expandedKey === entry.key;
+            const busy = busyKey === entry.key;
+            const safeUrl = isSafeHttpUrl(item.url.trim());
+            return (
+              <div
+                key={entry.key}
+                className="overflow-hidden rounded-xl border border-border bg-slate-50/50"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedKey(open ? null : entry.key)}
+                    className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                  >
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-bold text-primary">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="truncate text-sm font-bold text-foreground">
+                      {item.title || "Tanpa Judul"}
+                    </span>
+                    <span className="hidden text-xs text-muted-foreground sm:inline">
+                      {item.category}
+                    </span>
+                    {item.featured && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#172b57] px-2 py-0.5 text-[10px] font-bold text-white">
+                        <Star className="size-2.5" /> Unggulan
+                      </span>
+                    )}
+                    {item.published ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                        <Eye className="size-2.5" /> Publik
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+                        <EyeOff className="size-2.5" /> Draft
+                      </span>
+                    )}
+                    {open ? (
+                      <ChevronUp className="size-4 shrink-0 text-muted-foreground" />
+                    ) : (
+                      <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+                    )}
+                  </button>
+                  <div className="flex items-center gap-1">
+                    {!entry.isNew && (
+                      <a
+                        href={`/demo/${encodeURIComponent(item.id)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Lihat Live Preview"
+                        className="rounded-md border border-border p-1.5 text-muted-foreground hover:border-primary hover:text-primary"
+                      >
+                        <ExternalLink className="size-3.5" />
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      disabled={idx === 0 || busy}
+                      onClick={() => move(idx, -1)}
+                      aria-label="Naikkan urutan"
+                      className="rounded-md border border-border p-1.5 hover:bg-muted disabled:opacity-40"
+                    >
+                      <ArrowUp className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={idx === entries.length - 1 || busy}
+                      onClick={() => move(idx, 1)}
+                      aria-label="Turunkan urutan"
+                      className="rounded-md border border-border p-1.5 hover:bg-muted disabled:opacity-40"
+                    >
+                      <ArrowDown className="size-3.5" />
+                    </button>
+                  </div>
+                </div>
+                {open && (
+                  <div className="grid gap-5 border-t border-border p-4 md:grid-cols-12">
+                    <div className="space-y-4 md:col-span-8">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <Field label="Judul Demo">
+                          <input
+                            className={inputCls}
+                            maxLength={CMS_LIMITS.demoTitle}
+                            value={item.title}
+                            onChange={(e) => updateLocal(entry.key, { title: e.target.value })}
+                          />
+                        </Field>
+                        <Field label="Kategori" hint="Contoh: Food & Beverage, Apparel & Fashion">
+                          <input
+                            className={inputCls}
+                            maxLength={CMS_LIMITS.demoCategory}
+                            value={item.category}
+                            onChange={(e) => updateLocal(entry.key, { category: e.target.value })}
+                          />
+                        </Field>
+                      </div>
+                      <Field
+                        label="Slug / Path Viewer"
+                        hint={
+                          entry.isNew
+                            ? "Hanya huruf kecil, angka, dan tanda hubung (-). Akan tampil di /demo/<slug>."
+                            : `URL viewer tetap: /demo/${item.id}`
+                        }
+                      >
+                        <input
+                          className={`${inputCls} ${!entry.isNew ? "bg-slate-100 text-muted-foreground" : ""}`}
+                          maxLength={CMS_LIMITS.id}
+                          readOnly={!entry.isNew}
+                          value={item.id}
+                          onChange={(e) => updateLocal(entry.key, { id: e.target.value })}
+                          placeholder="contoh: ruang-rasa-cafe"
+                        />
+                      </Field>
+                      <Field label="URL Hosting Demo" hint="Harus diawali https:// atau http:// (Vercel / Netlify / Cloudflare)">
+                        <div className="flex gap-2">
+                          <input
+                            className={inputCls}
+                            maxLength={CMS_LIMITS.url}
+                            value={item.url}
+                            onChange={(e) => updateLocal(entry.key, { url: e.target.value })}
+                            placeholder="https://nama-demo.vercel.app"
+                          />
+                          {safeUrl && (
+                            <a
+                              href={item.url.trim()}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Buka URL demo di tab baru"
+                              className="inline-flex shrink-0 items-center justify-center rounded-lg border border-border bg-white px-3 text-muted-foreground hover:border-primary hover:text-primary"
+                            >
+                              <ExternalLink className="size-4" />
+                            </a>
+                          )}
+                        </div>
+                      </Field>
+                      <Field label="Deskripsi Singkat (Opsional)">
+                        <textarea
+                          className={`${inputCls} min-h-[78px]`}
+                          maxLength={CMS_LIMITS.demoDesc}
+                          value={item.desc}
+                          onChange={(e) => updateLocal(entry.key, { desc: e.target.value })}
+                        />
+                      </Field>
+                      <Field
+                        label="URL Thumbnail (Opsional)"
+                        hint="Kosongkan untuk screenshot otomatis saat tampil di /demo, klik Ambil Otomatis untuk menyimpan link gambarnya, atau isi URL manual."
+                      >
+                        <div className="flex flex-wrap gap-2 sm:flex-nowrap">
+                          <input
+                            className={inputCls}
+                            maxLength={CMS_LIMITS.url}
+                            value={item.thumbnail}
+                            onChange={(e) => updateLocal(entry.key, { thumbnail: e.target.value })}
+                            placeholder="https://... atau /images/demo/..."
+                          />
+                          <button
+                            type="button"
+                            disabled={!safeUrl || shotBusyKey === entry.key || busy}
+                            onClick={() => void captureThumbnail(entry)}
+                            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary disabled:opacity-50"
+                          >
+                            {shotBusyKey === entry.key ? (
+                              <Loader2 className="size-3.5 animate-spin" />
+                            ) : (
+                              <Camera className="size-3.5" />
+                            )}
+                            Ambil Otomatis
+                          </button>
+                        </div>
+                      </Field>
+                      <div className="flex flex-wrap gap-6 pt-1">
+                        <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium">
+                          <input
+                            type="checkbox"
+                            className="size-4 rounded border-border text-primary accent-primary"
+                            checked={item.published}
+                            onChange={(e) =>
+                              updateLocal(entry.key, { published: e.target.checked })
+                            }
+                          />
+                          Tampilkan ke Publik (Published)
+                        </label>
+                        <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium">
+                          <input
+                            type="checkbox"
+                            className="size-4 rounded border-border text-primary accent-primary"
+                            checked={item.featured}
+                            onChange={(e) =>
+                              updateLocal(entry.key, { featured: e.target.checked })
+                            }
+                          />
+                          Tandai Sebagai Demo Unggulan
+                        </label>
+                      </div>
+                    </div>
+                    <div className="space-y-3 md:col-span-4">
+                      <ImagePreview
+                        src={item.thumbnail}
+                        alt={`Thumbnail ${item.title}`}
+                        aspect="aspect-[16/10]"
+                      />
+                      {!entry.isNew && (
+                        <a
+                          href={`/demo/${encodeURIComponent(item.id)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-border bg-white px-3 py-2 text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
+                        >
+                          <ExternalLink className="size-3.5" />
+                          Buka Live Preview
+                        </a>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 md:col-span-12">
+                      <ConfirmDeleteButton disabled={busy} onConfirm={() => removeOne(entry)} />
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => saveOne(entry)}
+                        className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white hover:bg-[#1948bf] disabled:opacity-60"
+                      >
+                        {busy ? (
+                          <Loader2 className="size-3.5 animate-spin" />
+                        ) : (
+                          <Save className="size-3.5" />
+                        )}
+                        Simpan Demo
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </AdminCard>
   );
 }

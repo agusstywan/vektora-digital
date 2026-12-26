@@ -116,6 +116,7 @@ export function BrandEditor({
               ["layanan", "Rute /layanan"],
               ["paketWebsite", "Rute /paket-website"],
               ["karya", "Rute /karya"],
+              ["demo", "Rute /demo"],
               ["proses", "Rute /proses"],
               ["tentang", "Rute /tentang"],
               ["kontak", "Rute /kontak"],

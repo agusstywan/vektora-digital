@@ -56962,6 +56962,22 @@ var QueryFieldFilterConstraint = class QueryFieldFilterConstraint extends QueryC
 	}
 };
 /**
+* Creates a {@link QueryFieldFilterConstraint} that enforces that documents
+* must contain the specified field and that the value should satisfy the
+* relation constraint provided.
+*
+* @param fieldPath - The path to compare
+* @param opStr - The operation string (e.g "&lt;", "&lt;=", "==", "&lt;",
+*   "&lt;=", "!=").
+* @param value - The value for comparison
+* @returns The created {@link QueryFieldFilterConstraint}.
+*/
+function where(fieldPath, opStr, value) {
+	const op = opStr;
+	const field = fieldPathFromArgument("where", fieldPath);
+	return QueryFieldFilterConstraint._create(field, op, value);
+}
+/**
 * A `QueryCompositeFilterConstraint` is used to narrow the set of documents
 * returned by a Firestore query by performing the logical OR or AND of multiple
 * {@link QueryFieldFilterConstraint}s or {@link QueryCompositeFilterConstraint}s.
@@ -58199,4 +58215,4 @@ function writeBatch(firestore) {
 */
 registerFirestore("node");
 //#endregion
-export { limit as a, setDoc as c, doc as d, getFirestore as f, getDocs as i, writeBatch as l, getDoc as n, orderBy as o, serverTimestamp as p, getDocFromServer as r, query as s, deleteDoc as t, collection as u };
+export { limit as a, setDoc as c, collection as d, doc as f, getDocs as i, where as l, serverTimestamp as m, getDoc as n, orderBy as o, getFirestore as p, getDocFromServer as r, query as s, deleteDoc as t, writeBatch as u };
