@@ -22,6 +22,7 @@ import {
 import {
   CMS_SETTING_IDS,
   DEFAULT_SITE_CONTENT,
+  normalizeDemoUrl,
   type AboutSettings,
   type AdminUserRecord,
   type BrandSettings,
@@ -499,6 +500,42 @@ export async function deleteDemoItem(id: string): Promise<void> {
     await deleteDoc(doc(getDb(), "demos", id));
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+export function getMissingDefaultDemos(existing: DemoItem[]): DemoItem[] {
+  const existingIds = new Set(existing.map((d) => d.id));
+  const existingUrls = new Set(existing.map((d) => normalizeDemoUrl(d.url)));
+  return DEFAULT_SITE_CONTENT.demos.filter(
+    (d) => !existingIds.has(d.id) && !existingUrls.has(normalizeDemoUrl(d.url)),
+  );
+}
+
+export async function seedMissingDefaultDemos(existing: DemoItem[], uid: string): Promise<number> {
+  const missing = getMissingDefaultDemos(existing);
+  if (missing.length === 0) return 0;
+  const db = getDb();
+  const startOrder = existing.length > 0 ? Math.max(...existing.map((d) => d.order)) + 1 : 0;
+  try {
+    const batch = writeBatch(db);
+    const meta = { updatedAt: serverTimestamp(), updatedBy: uid };
+    missing.forEach((demo, idx) => {
+      batch.set(doc(db, "demos", demo.id), {
+        title: demo.title,
+        category: demo.category,
+        desc: demo.desc,
+        url: demo.url,
+        thumbnail: demo.thumbnail,
+        featured: demo.featured,
+        published: demo.published,
+        order: startOrder + idx,
+        ...meta,
+      });
+    });
+    await batch.commit();
+    return missing.length;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, "demos");
   }
 }
 

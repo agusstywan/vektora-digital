@@ -24,11 +24,13 @@ import {
   deleteServiceItem,
   deleteWorkItem,
   fetchAllDemosForAdmin,
+  getMissingDefaultDemos,
   saveDemoItem,
   savePackageItem,
   saveProcessStepItem,
   saveServiceItem,
   saveWorkItem,
+  seedMissingDefaultDemos,
 } from "@/lib/cms-client";
 import { AdminCard, ConfirmDeleteButton, Field, ImagePreview, inputCls } from "./AdminPrimitives";
 
@@ -838,6 +840,29 @@ export function DemosEditor({
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [shotBusyKey, setShotBusyKey] = useState<string | null>(null);
+  const [seedingMissing, setSeedingMissing] = useState(false);
+
+  const savedItems = entries.filter((e) => !e.isNew).map((e) => e.item);
+  const missingDefaults = getMissingDefaultDemos(savedItems);
+
+  const addMissingDefaults = async () => {
+    setSeedingMissing(true);
+    try {
+      const added = await seedMissingDefaultDemos(savedItems, uid);
+      await loadDemos();
+      await onSaved();
+      toast.success(
+        added > 0
+          ? `${added} demo bawaan berhasil ditambahkan.`
+          : "Semua demo bawaan sudah ada.",
+      );
+    } catch (e) {
+      toast.error("Gagal menambahkan demo bawaan.");
+      console.error(e);
+    } finally {
+      setSeedingMissing(false);
+    }
+  };
 
   const captureThumbnail = async (entry: DemoEntry) => {
     setShotBusyKey(entry.key);
@@ -1015,6 +1040,32 @@ export function DemosEditor({
         </div>
       ) : (
         <div className="space-y-3">
+          {missingDefaults.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+              <div className="min-w-0 flex-1">
+                <p className="font-bold">
+                  {missingDefaults.length} demo bawaan belum tersimpan di database
+                </p>
+                <p className="mt-0.5 leading-5 text-amber-800">
+                  {missingDefaults.map((d) => d.title).join(", ")}. Klik tombol di samping agar
+                  semua demo tampil bersamaan tanpa menghapus demo yang sudah Anda buat.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={seedingMissing}
+                onClick={() => void addMissingDefaults()}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#172b57] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1e3a7a] disabled:opacity-60"
+              >
+                {seedingMissing ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : (
+                  <Plus className="size-3.5" />
+                )}
+                Tambahkan Semua ({missingDefaults.length})
+              </button>
+            </div>
+          )}
           {entries.map((entry, idx) => {
             const { item } = entry;
             const open = expandedKey === entry.key;

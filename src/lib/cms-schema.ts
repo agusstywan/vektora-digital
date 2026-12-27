@@ -101,6 +101,10 @@ export function slugifyId(input: string, prefix = "item"): string {
   return cleaned.length > 0 ? cleaned : `${prefix}-${Date.now()}`;
 }
 
+export function normalizeDemoUrl(url: string): string {
+  return url.trim().toLowerCase().replace(/\/+$/, "");
+}
+
 export interface NavLabels {
   home: string;
   layanan: string;
