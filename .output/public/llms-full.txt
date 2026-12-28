@@ -1,0 +1,61 @@
+# Vektora Digital — Dokumentasi Lengkap untuk AI Search
+
+Website resmi: https://www.vektoradigital.my.id
+Tagline: Your branding solutions
+Kontak WhatsApp: 085643672009 (https://wa.me/6285643672009)
+Email: agosst7@gmail.com
+
+## Profil
+
+Vektora Digital membantu bisnis, UMKM, dan founder membangun identitas visual, menghadirkan desain profesional, dan menciptakan pengalaman digital berupa website dan solusi e-commerce yang terarah.
+
+## Layanan
+
+1. **Brand Identity & Logo Design**: Logo, palet warna, tipografi, dan panduan visual agar brand mudah dikenali dan konsisten.
+2. **Social Media & Campaign Design**: Desain konten dan materi kampanye yang rapi dan selaras dengan karakter brand.
+3. **Business Branding Kit**: Katalog, company profile, dan kartu nama untuk kesan profesional.
+4. **Website & Landing Page**: Website responsif dan landing page yang jelas, cepat, dan berorientasi konversi.
+5. **E-Commerce & Digital Solutions**: Solusi digital untuk berjualan dan melayani pelanggan secara online.
+
+## Paket Website & Harga
+
+- **BASIC** — mulai Rp300.000 (domain `.vercel.app`, tanpa dashboard admin). Fitur: 1 Landing Page, 5 Section, Domain `.vercel.app`, Hosting 1 Tahun, Tombol WA, Basic SEO. Estimasi pengerjaan 2–3 hari.
+- **STARTER** — mulai Rp699.000 (domain `.com`, tanpa dashboard admin). Fitur: 1 Landing Page, 5 Section, Domain `.com`, Hosting 1 Tahun, SSL Gratis, Tombol WA, Basic SEO. Estimasi pengerjaan 2–3 hari.
+- **PRO** — mulai Rp900.000 (domain `.com`, termasuk dashboard admin). Fitur: Hingga 7 Halaman, Dashboard Admin, Domain `.com`, Company Profile, Galeri, Integrasi WA & Google Maps, SEO Dasar.
+- **PREMIUM** — mulai Rp1.500.000 (domain `.com`, termasuk dashboard admin lengkap). Fitur: Hingga 10 Halaman, Desain premium, Domain `.com`, Dashboard admin lengkap, Gratis maintenance awal.
+- **CUSTOM** — mulai Rp7.000.000 (domain `.com`, dashboard admin sesuai kebutuhan). Fitur: Jumlah halaman sesuai kebutuhan, Desain premium eksklusif, Fitur sesuai request, Dashboard admin sesuai kebutuhan, Domain `.com`, Konsultasi & pendampingan proyek.
+
+## Portofolio Pilihan
+
+- Inclowd Apparel (Apparel & Custom Clothing) — http://gawekaos.my.id/
+- Jasa Cleaning Jogja (Cleaning Service) — http://jasacleaningjogja.my.id/
+- Jumain Coffee (Food & Beverage) — http://jumaincoffee.netlify.app/
+- Sneakers Wash (Sneaker Care) — http://sneakerswash.netlify.app/
+- Risol Aleyda (Food Business) — http://risol-aleyda.vercel.app/
+- Papatwin Grup (Food & Beverage) — https://www.instagram.com/rotibakar_papatwin/
+- Merahputih Transport & Tour (Transport & Tour) — https://merahputihtour.vercel.app
+- Tulada Institute (Training & Institute) — https://tuladainstitute.com
+- Kedainya Ros (Food & Beverage) — https://www.instagram.com/kedainyaros
+
+## Demo Website Interaktif
+
+- Ruang Rasa Cafe (Food & Beverage): https://www.vektoradigital.my.id/demo/ruang-rasa-cafe
+- Demo Web Kaos (Apparel & Fashion): https://www.vektoradigital.my.id/demo/demo-web-kaos
+- Demo Web Kue (Bakery & Cake): https://www.vektoradigital.my.id/demo/demo-web-kue
+- Sora Dental (Klinik & Kesehatan): https://www.vektoradigital.my.id/demo/sora-dental
+
+## Alur Kerja (5 Tahap)
+
+1. Discovery & Brief: Memahami bisnis, audiens, tujuan, dan kebutuhan proyek secara menyeluruh.
+2. Creative Direction: Menentukan arah visual, nada komunikasi, dan konsep yang paling relevan.
+3. Design & Development: Mewujudkan konsep menjadi desain dan website yang rapi serta fungsional.
+4. Review & Refinement: Meninjau hasil bersama dan menyempurnakan detail sesuai masukan.
+5. Final Delivery: Menyerahkan file final atau meluncurkan website siap digunakan.
+
+## Tanya Jawab Ringkas (FAQ)
+
+- **Berapa harga jasa pembuatan website di Vektora Digital?** Mulai Rp300.000 untuk paket BASIC (landing page dengan domain `.vercel.app`), Rp699.000 untuk STARTER (`.com`), Rp900.000 untuk PRO (dengan dashboard admin), Rp1.500.000 untuk PREMIUM, dan mulai Rp7.000.000 untuk CUSTOM.
+- **Paket mana yang sudah termasuk dashboard admin?** Paket PRO, PREMIUM, dan CUSTOM sudah termasuk dashboard admin agar konten lebih mudah dikelola sendiri.
+- **Berapa lama pengerjaan landing page?** Untuk paket BASIC dan STARTER estimasi pengerjaan sekitar 2–3 hari.
+- **Apakah bisa melihat contoh desain sebelum memesan?** Ya, seluruh contoh website interaktif dapat dilihat di halaman https://www.vektoradigital.my.id/demo dalam mode desktop, tablet, dan mobile.
+- **Bagaimana cara konsultasi atau memesan proyek?** Hubungi Vektora Digital melalui WhatsApp di 085643672009 atau email ke agosst7@gmail.com.

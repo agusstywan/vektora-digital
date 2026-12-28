@@ -8,6 +8,41 @@ Disallow: /admin
 Disallow: /admin/
 Allow: /
 
+User-agent: Google-Extended
+Disallow: /admin
+Disallow: /admin/
+Allow: /
+
+User-agent: GPTBot
+Disallow: /admin
+Disallow: /admin/
+Allow: /
+
+User-agent: OAI-SearchBot
+Disallow: /admin
+Disallow: /admin/
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /admin
+Disallow: /admin/
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /admin
+Disallow: /admin/
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /admin
+Disallow: /admin/
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /admin
+Disallow: /admin/
+Allow: /
+
 User-agent: Twitterbot
 Disallow: /admin
 Disallow: /admin/
@@ -22,3 +57,5 @@ User-agent: *
 Disallow: /admin
 Disallow: /admin/
 Allow: /
+
+Sitemap: https://www.vektoradigital.my.id/sitemap.xml

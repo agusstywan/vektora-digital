@@ -1,0 +1,38 @@
+# Vektora Digital
+
+> Agensi kreatif digital di Indonesia yang membantu UMKM, founder, dan bisnis yang sedang bertumbuh membangun identitas visual, desain profesional, dan website siap pakai.
+
+Website resmi: https://www.vektoradigital.my.id
+Bahasa utama: Bahasa Indonesia
+Kontak WhatsApp: https://wa.me/6285643672009 (085643672009)
+Email: agosst7@gmail.com
+
+## Halaman Utama
+
+- [Beranda](https://www.vektoradigital.my.id/): Ringkasan layanan, paket website, portofolio, alur kerja, profil agensi, dan formulir konsultasi.
+- [Layanan](https://www.vektoradigital.my.id/layanan): Brand Identity & Logo Design, Social Media & Campaign Design, Business Branding Kit, Website & Landing Page, serta E-Commerce & Digital Solutions.
+- [Paket Website](https://www.vektoradigital.my.id/paket-website): Daftar paket pembuatan website mulai Rp300.000 (BASIC, STARTER, PRO, PREMIUM, CUSTOM).
+- [Karya](https://www.vektoradigital.my.id/karya): Portofolio brand dan bisnis yang pernah dibantu Vektora Digital.
+- [Demo Website](https://www.vektoradigital.my.id/demo): Galeri pratinjau interaktif demo website dalam tampilan desktop, tablet, dan mobile.
+- [Proses Kerja](https://www.vektoradigital.my.id/proses): Lima tahap kerja dari brief hingga serah terima akhir.
+- [Tentang](https://www.vektoradigital.my.id/tentang): Filosofi dan pendekatan kreatif Vektora Digital.
+- [Kontak](https://www.vektoradigital.my.id/kontak): Konsultasi proyek melalui WhatsApp atau email.
+
+## Ringkasan Paket Website
+
+- **BASIC** (mulai Rp300.000): 1 landing page, 5 section, domain `.vercel.app`, tanpa dashboard admin, hosting 1 tahun, tombol WhatsApp, basic SEO.
+- **STARTER** (mulai Rp699.000): 1 landing page, 5 section, domain `.com`, SSL gratis, hosting 1 tahun, tombol WhatsApp, basic SEO.
+- **PRO** (mulai Rp900.000): Hingga 7 halaman, dashboard admin, domain `.com`, company profile, galeri, integrasi WA & Google Maps, SEO dasar.
+- **PREMIUM** (mulai Rp1.500.000): Hingga 10 halaman, desain premium, domain `.com`, dashboard admin lengkap, gratis maintenance awal.
+- **CUSTOM** (mulai Rp7.000.000): Jumlah halaman dan fitur sesuai kebutuhan, desain eksklusif, dashboard admin kustom, domain `.com`, pendampingan proyek.
+
+## Demo Interaktif
+
+- [Ruang Rasa Cafe](https://www.vektoradigital.my.id/demo/ruang-rasa-cafe): Demo website kafe modern (Food & Beverage).
+- [Demo Web Kaos](https://www.vektoradigital.my.id/demo/demo-web-kaos): Demo website brand kaos & konveksi custom (Apparel & Fashion).
+- [Demo Web Kue](https://www.vektoradigital.my.id/demo/demo-web-kue): Demo website toko kue dengan pemesanan WhatsApp (Bakery & Cake).
+- [Sora Dental](https://www.vektoradigital.my.id/demo/sora-dental): Demo website klinik gigi dengan layanan & reservasi (Klinik & Kesehatan).
+
+## Dokumentasi Lengkap
+
+- [Referensi Lengkap (llms-full.txt)](https://www.vektoradigital.my.id/llms-full.txt): Rincian layanan, harga, portofolio, alur kerja, dan tanya jawab ringkas mengenai Vektora Digital.

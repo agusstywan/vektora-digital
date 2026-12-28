@@ -53,11 +53,47 @@ function isAdminPath(urlStr: string): boolean {
   }
 }
 
-function applyAdminHeaders(request: Request, response: Response): Response {
-  if (!isAdminPath(request.url)) return response;
+const BASE_CSP_DIRECTIVES = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://apis.google.com https://accounts.google.com https://www.gstatic.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://*.gstatic.com https://api.microlink.io https://*.microlink.io wss://*.firebaseio.com",
+  "frame-src 'self' https:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https://wa.me",
+];
+
+function applyResponseHeaders(request: Request, response: Response): Response {
   const headers = new Headers(response.headers);
-  headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
-  headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  const onVercel = Boolean(process.env["VERCEL"]);
+
+  headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+  );
+  // Allow Google Sign-In popup communication in /admin while isolating browsing context.
+  headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+
+  const cspDirectives = onVercel
+    ? [...BASE_CSP_DIRECTIVES, "frame-ancestors 'self'", "upgrade-insecure-requests"]
+    : BASE_CSP_DIRECTIVES;
+  headers.set("Content-Security-Policy", cspDirectives.join("; "));
+
+  if (onVercel) {
+    headers.set("X-Frame-Options", "SAMEORIGIN");
+  }
+
+  if (isAdminPath(request.url)) {
+    headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+    headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  }
+
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
@@ -71,14 +107,14 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
-      return applyAdminHeaders(request, normalized);
+      return applyResponseHeaders(request, normalized);
     } catch (error) {
       console.error(error);
       const errRes = new Response(renderErrorPage(), {
         status: 500,
         headers: { "content-type": "text/html; charset=utf-8" },
       });
-      return applyAdminHeaders(request, errRes);
+      return applyResponseHeaders(request, errRes);
     }
   },
 };

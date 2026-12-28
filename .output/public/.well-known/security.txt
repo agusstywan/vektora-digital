@@ -1,0 +1,4 @@
+Contact: mailto:agosst7@gmail.com
+Canonical: https://www.vektoradigital.my.id/.well-known/security.txt
+Preferred-Languages: id, en
+Expires: 2027-12-31T23:59:59.000Z

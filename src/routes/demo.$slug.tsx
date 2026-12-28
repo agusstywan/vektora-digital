@@ -11,14 +11,27 @@ import {
 } from "lucide-react";
 import { useSiteContent } from "@/components/site/SiteContentProvider";
 import { buildDemoWaUrl, isSafeHttpUrl } from "@/lib/cms-schema";
-import { seo } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, seo } from "@/lib/seo";
+import { DEMOS } from "@/lib/site-data";
 
 export const Route = createFileRoute("/demo/$slug")({
-  head: () =>
-    seo(
-      "Live Preview Demo — Vektora Digital",
-      "Pratinjau interaktif demo website buatan Vektora Digital dalam mode desktop, tablet, dan mobile.",
-    ),
+  head: ({ params }) => {
+    const known = DEMOS.find((d) => d.id === params.slug);
+    const title = known
+      ? `Live Preview ${known.title} — Vektora Digital`
+      : "Live Preview Demo — Vektora Digital";
+    const desc =
+      known?.desc ||
+      "Pratinjau interaktif demo website buatan Vektora Digital dalam mode desktop, tablet, dan mobile.";
+    return seo(title, desc, {
+      path: `/demo/${encodeURIComponent(params.slug)}`,
+      jsonLd: buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Demo", path: "/demo" },
+        { name: known?.title ?? params.slug, path: `/demo/${encodeURIComponent(params.slug)}` },
+      ]),
+    });
+  },
   component: DemoViewerPage,
 });
 

@@ -82,11 +82,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#2457d6" },
       { title: "Vektora Digital — Your Branding Solutions" },
       {
         name: "description",
         content:
           "Vektora Digital membantu bisnis membangun identitas visual, desain profesional, dan solusi website untuk brand yang ingin berkembang.",
+      },
+      { property: "og:site_name", content: "Vektora Digital" },
+      { property: "og:locale", content: "id_ID" },
+      { property: "og:type", content: "website" },
+      {
+        property: "og:image",
+        content: "https://www.vektoradigital.my.id/images/hero/laptop-hp.webp",
       },
     ],
     links: [
