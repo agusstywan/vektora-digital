@@ -1,7 +1,0 @@
-import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
-import { a as Process, n as Contact } from "./Sections-723VbKuF.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/proses-lQ6Ft6RM.js
-var import_jsx_runtime = require_jsx_runtime();
-var SplitComponent = () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Process, { asPage: true }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Contact, {})] });
-//#endregion
-export { SplitComponent as component };

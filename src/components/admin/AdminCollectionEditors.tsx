@@ -25,12 +25,14 @@ import {
   deleteWorkItem,
   fetchAllDemosForAdmin,
   getMissingDefaultDemos,
+  getMissingDefaultPackages,
   saveDemoItem,
   savePackageItem,
   saveProcessStepItem,
   saveServiceItem,
   saveWorkItem,
   seedMissingDefaultDemos,
+  seedMissingDefaultPackages,
 } from "@/lib/cms-client";
 import { AdminCard, ConfirmDeleteButton, Field, ImagePreview, inputCls } from "./AdminPrimitives";
 
@@ -247,6 +249,27 @@ export function PackagesEditor({
   const [expandedId, setExpandedId] = useState<string | null>(items[0]?.id ?? null);
   const [newFeature, setNewFeature] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [seedingMissing, setSeedingMissing] = useState(false);
+
+  const missingDefaults = getMissingDefaultPackages(list);
+
+  const addMissingDefaults = async () => {
+    setSeedingMissing(true);
+    try {
+      const added = await seedMissingDefaultPackages(list, uid);
+      await onSaved();
+      toast.success(
+        added > 0
+          ? `${added} paket website berhasil ditambahkan.`
+          : "Semua paket website sudah ada.",
+      );
+    } catch (e) {
+      toast.error("Gagal menambahkan paket website bawaan.");
+      console.error(e);
+    } finally {
+      setSeedingMissing(false);
+    }
+  };
 
   useEffect(() => {
     setList(items);
@@ -337,6 +360,32 @@ export function PackagesEditor({
       }
     >
       <div className="space-y-3">
+        {missingDefaults.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+            <div className="min-w-0 flex-1">
+              <p className="font-bold">
+                {missingDefaults.length} paket website belum ada di database
+              </p>
+              <p className="mt-0.5 leading-5 text-amber-800">
+                {missingDefaults.map((p) => `${p.name} (${p.price})`).join(", ")}. Klik tombol di
+                samping untuk menambahkan tanpa mengubah paket yang sudah ada.
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={seedingMissing}
+              onClick={() => void addMissingDefaults()}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#172b57] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1e3a7a] disabled:opacity-60"
+            >
+              {seedingMissing ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <Plus className="size-3.5" />
+              )}
+              Tambahkan Semua ({missingDefaults.length})
+            </button>
+          </div>
+        )}
         {list.map((item, idx) => {
           const open = expandedId === item.id;
           const busy = busyId === item.id;

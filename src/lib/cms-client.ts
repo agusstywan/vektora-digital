@@ -423,6 +423,46 @@ export async function deletePackageItem(id: string): Promise<void> {
   }
 }
 
+export function getMissingDefaultPackages(existing: PackageItem[]): PackageItem[] {
+  const existingIds = new Set(existing.map((p) => p.id));
+  const existingNames = new Set(existing.map((p) => p.name.trim().toUpperCase()));
+  return DEFAULT_SITE_CONTENT.packages.filter(
+    (p) => !existingIds.has(p.id) && !existingNames.has(p.name.trim().toUpperCase()),
+  );
+}
+
+export async function seedMissingDefaultPackages(
+  existing: PackageItem[],
+  uid: string,
+): Promise<number> {
+  const missing = getMissingDefaultPackages(existing);
+  if (missing.length === 0) return 0;
+  const db = getDb();
+  const startOrder = existing.length > 0 ? Math.max(...existing.map((p) => p.order)) + 1 : 0;
+  try {
+    const batch = writeBatch(db);
+    const meta = { updatedAt: serverTimestamp(), updatedBy: uid };
+    missing.forEach((pkg, idx) => {
+      batch.set(doc(db, "packages", pkg.id), {
+        name: pkg.name,
+        price: pkg.price,
+        domain: pkg.domain,
+        admin: pkg.admin,
+        summary: pkg.summary,
+        features: pkg.features,
+        note: pkg.note,
+        featured: pkg.featured,
+        order: startOrder + idx,
+        ...meta,
+      });
+    });
+    await batch.commit();
+    return missing.length;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, "packages");
+  }
+}
+
 export async function saveWorkItem(item: WorkItem, uid: string): Promise<void> {
   const path = `works/${item.id}`;
   try {
